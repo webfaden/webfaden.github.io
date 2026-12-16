@@ -51,7 +51,7 @@ footer {
   margin: 64px 0 0; padding: 26px 0 36px;
   font-size: .9rem; color: var(--muted); border-top: 1px solid var(--rule);
 }
-footer a span { margin-left: 4px }
+footer .arrow { margin-left: 4px; vertical-align: middle }
 @media (hover:hover) {
   nav a:hover, footer a:hover { text-decoration: underline; text-underline-offset: 4px }
   #theme:hover { background: var(--surface); border-color: var(--muted) }
