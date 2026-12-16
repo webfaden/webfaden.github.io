@@ -82,7 +82,7 @@ h2 a { display: flex; align-items: center; justify-content: space-between; gap: 
 h2 a::after { content: ''; position: absolute; inset: 0; border-radius: 20px }
 h2 .arrow { flex: 0 0 23px; width: 23px; height: 23px; margin-right: 4px }
 article p { color: var(--muted); font-size: 1.08rem; line-height: 1.55; letter-spacing: -.012em; max-width: 54ch }
-details { margin-top: 12px }
+details { position: relative; margin-top: 12px }
 summary {
   display: inline-flex; cursor: pointer; gap: 10px; align-items: center;
   font-weight: 600; padding: 8px 0; font-size: .96rem; list-style: none;

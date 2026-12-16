@@ -10,8 +10,8 @@ Zum Testen reicht es, `index.html` zu öffnen. Alternativ im Projektordner
 ## Projekte pflegen
 
 In `index.html` steht pro Projekt ein `article` im Abschnitt `.projects`.
-Für eine öffentliche App den Aufbau von Bildwerk kopieren, für ein internes
-Projekt den von Klarzeigen. ID, Titel, Illustration, Beschreibung und
+Für eine App mit Direktlink den Aufbau von Bildwerk kopieren, für einen
+Direktlink mit zusätzlichen Projektdetails den von Klarzeigen. ID, Titel, Illustration, Beschreibung und
 gegebenenfalls Zieladresse anpassen. Die Illustrationen haben das Format 600 × 360.
 Die Seite ruft keine Daten von GitHub ab. Neue Repositories erscheinen
 erst nach einem manuellen Eintrag.
