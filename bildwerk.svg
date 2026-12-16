@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="360" viewBox="0 0 600 360">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#f8a282"/><stop offset="1" stop-color="#ffe2a8"/></linearGradient>
+    <linearGradient id="ocean" x2="0" y2="1"><stop stop-color="#59b9ba"/><stop offset="1" stop-color="#11647c"/></linearGradient>
+    <filter id="shadow" x="-60%" y="-50%" width="220%" height="220%"><feGaussianBlur stdDeviation="13"/></filter>
+    <circle id="anchor" r="7" stroke="#154d9e" stroke-width="3" fill="white"/>
+  </defs>
+  <rect width="600" height="360" fill="url(#sky)"/>
+  <circle cx="494" cy="128" r="79" fill="#ffe1a3"/>
+  <path d="M0 148q151-107 320 41t280-14v185H0Z" fill="#f29763"/>
+  <path d="M0 156q190 175 358 98t242-19v125H0Z" fill="#e76a4d"/>
+  <path d="M0 279q91-89 278 0t322-12v93H0Z" fill="#c84e41"/>
+  <g transform="rotate(-10 300 180)">
+    <rect x="130" y="90" width="298" height="224" rx="8" fill="#772b1d" opacity=".33" filter="url(#shadow)"/>
+    <rect x="130" y="74" width="298" height="224" rx="8" fill="#fff5db"/>
+    <path d="M143 87h272v197H143Z" fill="#36466e"/>
+    <circle cx="190" cy="146" r="24" fill="#feae7d"/>
+  </g>
+  <g transform="rotate(7 320 165)">
+    <rect x="172" y="69" width="302" height="218" fill="#863320" filter="url(#shadow)" opacity=".37"/>
+    <rect x="172" y="53" width="302" height="218" rx="5" fill="white"/>
+    <path fill="#9adad9" d="M184 65h278v194H184Z"/>
+    <circle cx="368" cy="128" r="41" fill="#fff2b0"/>
+    <path fill="#fff8d6" d="M194 127q13-9 24-9 27-27 53 0 16-2 34 9Zm173-27q21-11 38-9 21-14 40 8Z"/>
+    <path fill="#548a90" d="M184 149l37-6 59 20 24 11H184Zm278-1-40 5-45 21h85Z"/>
+    <path fill="url(#ocean)" d="M184 174h278v85H184Z"/>
+    <path stroke="#bce6cf" stroke-width="3" d="M291 190h29m-63 25h34m87-22h57m-94 32h19m43-10h30"/>
+    <path fill="#fffcf0" d="M331 151v45h-33Zm5 10 18 35h-18Z"/>
+    <path fill="#983f28" d="M291 200h69l-11 9h-47Z"/>
+    <path fill="#204e54" d="M184 169q32 5 54 46l54 44H184Zm278 50-33 4-36 36h69Z"/>
+    <rect x="172" y="53" width="302" height="218" stroke="#154d9e" stroke-width="3" fill="none"/>
+    <use href="#anchor" x="172" y="53"/><use href="#anchor" x="474" y="53"/>
+    <use href="#anchor" x="172" y="271"/><use href="#anchor" x="474" y="271"/>
+  </g>
+  <path d="m455 282 18 53 11-17 18-3Z" stroke="#fff" stroke-width="4" stroke-linejoin="round" fill="#292322"/>
+</svg>

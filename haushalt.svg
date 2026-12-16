@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="360" viewBox="0 0 600 360">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#9ad6cf"/><stop offset="1" stop-color="#fdf1be"/></linearGradient>
+    <filter id="shadow" x="-50%" y="-40%" width="200%" height="200%"><feGaussianBlur stdDeviation="16"/></filter>
+    <g id="house">
+      <path d="M0 0v-61l35-33 35 33V0Z" fill="#fff0d4"/><path d="M70 0v-61h61V0Z" fill="#e0b996"/>
+      <path d="M88-82v-24h13v24" fill="#b85b39"/><path d="M35-94h61l41 36H71Z" fill="#c96642"/>
+      <path d="M-5-57 35-96 74-57" stroke="#9e503d" stroke-width="6" fill="none"/>
+      <path d="M27 0v-40h17V0M83-41h12v20H83Zm23 0h12v20h-12Z" fill="#4a7265"/>
+      <circle cx="35" cy="-61" r="7" fill="#db995c"/>
+    </g>
+    <g id="tree"><ellipse rx="15" ry="42" cy="-51" fill="#267660"/><path d="M0 0v-56" stroke="#28594c" stroke-width="4"/></g>
+    <g id="tick"><circle r="13" fill="#228061"/><path d="M-6 0l4 4 8-9" stroke="white" fill="none" stroke-linecap="round" stroke-width="3"/></g>
+  </defs>
+  <rect width="600" height="360" fill="url(#sky)"/>
+  <circle cx="100" cy="103" r="54" fill="#fff1bc"/>
+  <path fill="#f3f8dc" d="M-22 115q7-19 38-16 29-34 64 1 23-5 40 15ZM392 77q17-17 43-13 25-32 58-2 20-5 47 15Z"/>
+  <path fill="none" stroke="#437665" stroke-width="2.6" d="M472 117q8-2 13 5 3-10 13-11m13-10q6-2 9 3 3-7 10-8"/>
+  <path fill="#a2c78e" d="M0 202Q150 126 316 200T600 169v191H0Z"/>
+  <path fill="#72ae84" d="M0 242Q185 293 315 216T600 190v170H0Z"/>
+  <use href="#house" transform="translate(35 260) scale(.9)"/>
+  <use href="#tree" x="22" y="268"/><use href="#tree" x="553" y="267"/><use href="#tree" transform="translate(521 274) scale(1.3)"/>
+  <path fill="#438e68" d="M0 246Q186 215 322 284T600 223v137H0Z"/>
+  <path fill="#246958" d="M0 288q156-31 283 16 127-59 317-22v78H0Z"/>
+  <path fill="#164f42" d="M0 312q88-31 202 11t238-7 160-17v61H0Z"/>
+  <g fill="#ffdf90"><circle cx="44" cy="317" r="4"/><circle cx="60" cy="327" r="3"/><circle cx="501" cy="293" r="4"/><circle cx="518" cy="301" r="3"/></g>
+  <rect x="151" y="81" width="298" height="232" rx="34" fill="#052e20" opacity=".28" filter="url(#shadow)"/>
+  <rect x="148" y="58" width="304" height="244" rx="34" fill="#fffdf7"/>
+  <g font-family="Arial,sans-serif" fill="#204039" font-size="21">
+    <text x="182" y="108" font-size="27" font-weight="bold">Einkaufsliste</text>
+    <path d="M181 128H419M181 181H419M181 234H419" stroke="#e1e6de"/>
+    <circle cx="196" cy="155" r="12" stroke="#77a496" fill="none" stroke-width="2.5"/>
+    <circle cx="196" cy="208" r="12" stroke="#77a496" fill="none" stroke-width="2.5"/>
+    <use href="#tick" x="196" y="261"/>
+    <text x="228" y="162">Tomaten</text><text x="228" y="215">Olivenöl</text>
+    <text x="228" y="268" fill="#708880" text-decoration="line-through">Brot</text>
+    <path d="M228 261h41" stroke="#708880" stroke-width="2"/>
+  </g>
+</svg>

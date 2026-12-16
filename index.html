@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meine Projekte · webfaden</title>
+  <meta name="description" content="Web-Apps von webfaden für Haushalt, Bildbearbeitung, Zeiterfassung und das diskrete Vorzeigen persönlicher Angaben.">
+  <link rel="icon" href="faden.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="theme.js"></script>
+  <script defer src="thread.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="./"><img src="faden.svg" alt="" width="43" height="36">webfaden</a>
+    <nav aria-label="Profil und Ansicht">
+      <a class="github" href="https://github.com/webfaden">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 .7a11.5 11.5 0 0 0-3.63 22.41c.58.1.79-.25.79-.56v-2.14c-3.21.7-3.89-1.36-3.89-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.11-.74.4-1.25.73-1.54-2.57-.29-5.27-1.28-5.27-5.71 0-1.26.45-2.3 1.19-3.1-.12-.29-.52-1.46.11-3.06 0 0 .97-.31 3.17 1.19a10.94 10.94 0 0 1 5.78 0c2.2-1.5 3.17-1.19 3.17-1.19.63 1.6.23 2.77.11 3.06.74.8 1.19 1.84 1.19 3.1 0 4.44-2.71 5.41-5.29 5.7.42.36.79 1.06.79 2.14v3.15c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .7Z"/>
+        </svg>
+        GitHub
+        <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg>
+      </a>
+      <button id="theme" type="button" aria-label="Dunkelmodus" aria-pressed="false" hidden>
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 0 1 11 3 9 9 0 1 0 21 13Z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
+        </svg>
+      </button>
+    </nav>
+  </header>
+  <main>
+    <div class="intro">
+      <div>
+        <h1>Meine Projekte<span>.</span></h1>
+        <p>Web-Apps, die ich für meinen Alltag entwickle.</p>
+      </div>
+      <svg class="art" viewBox="0 0 562 246" fill="none" aria-hidden="true">
+        <g id="threads" stroke="currentColor" stroke-width="1.25"></g>
+        <circle cx="12" cy="178" r="5" fill="currentColor"/>
+        <circle cx="550" cy="73" r="5" fill="currentColor"/>
+      </svg>
+    </div>
+    <section class="projects" aria-label="Projekte">
+      <article id="haushalt">
+        <div class="cover"><img src="haushalt.svg" alt="" width="600" height="360"></div>
+        <h2><a href="https://ein-bisschen-haushalt-gunna.zestyoasis64.chatgpt.site/">
+          Ein bisschen Haushalt
+          <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg>
+        </a></h2>
+        <p>Wer kauft ein, was fehlt noch und wann war die letzte Wäsche? Aufgaben und Einkaufslisten für den gemeinsamen Haushalt.</p>
+      </article>
+      <article id="bildwerk">
+        <div class="cover"><img src="bildwerk.svg" alt="" width="600" height="360"></div>
+        <h2><a href="https://bildwerk.zestyoasis64.chatgpt.site/">
+          Bildwerk
+          <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg>
+        </a></h2>
+        <p>Fotos zu einer Collage zusammenstellen, Text einfügen und Details markieren. Die Bilder bleiben auf deinem Gerät.</p>
+      </article>
+      <article id="timetracker">
+        <div class="cover"><img src="timetracker.svg" alt="" width="600" height="360"></div>
+        <h2>Timetracker</h2>
+        <p>Wie viel Zeit steckt in einer Aufgabe? Ein Timer erfasst die Arbeitszeit und ordnet sie dem passenden Projekt zu.</p>
+        <details>
+          <summary>Projektdetails</summary>
+          <p>Beim Wechsel zu einer anderen Aufgabe stoppt die bisherige Zeitmessung automatisch. Die Tagesansicht zeigt die einzelnen Zeitabschnitte je Aufgabe. Die Einträge bleiben im Browser gespeichert.</p>
+          <small>Lokale Anwendung · React und TypeScript</small>
+        </details>
+      </article>
+      <article id="klarzeigen">
+        <div class="cover"><img src="klarzeigen.svg" alt="" width="600" height="360"></div>
+        <h2>Klarzeigen</h2>
+        <p>Am Empfang die eigene Adresse oder eine lange Nummer zeigen, ohne sie laut sagen zu müssen. Jede Angabe bekommt eine eigene, gut lesbare Karte.</p>
+        <details>
+          <summary>Projektdetails</summary>
+          <p>Vor dem Termin lassen sich Karten auswählen und sortieren. Beim Vorzeigen kannst du die Anzeige zum Gegenüber drehen oder mit einem Fingertipp verdecken. Vorbereitete Karten sind auch offline verfügbar.</p>
+          <small>Privater Zugang · Installierbare Web-App</small>
+        </details>
+      </article>
+    </section>
+  </main>
+  <footer>
+    <span>© webfaden</span>
+    <a href="https://github.com/webfaden/webfaden.github.io/tree/gh-pages">Quellcode dieser Seite <span aria-hidden="true">↗</span></a>
+  </footer>
+</body>
+</html>

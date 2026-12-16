@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="360" viewBox="0 0 600 360">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#88c4eb"/><stop offset="1" stop-color="#ebf3ee"/></linearGradient>
+    <filter id="shadow" x="-40%" y="-50%" width="180%" height="210%"><feGaussianBlur stdDeviation="16"/></filter>
+    <g id="tower"><path d="M0 0v-120h18v-24h23v24h16V0Z"/><path d="M30-140v-36" stroke="inherit" stroke-width="3"/></g>
+    <g id="windows" fill="#acd4de"><path d="M0 0h8v9H0Zm17 0h8v9h-8ZM0 19h8v9H0Zm17 0h8v9h-8ZM0 38h8v9H0Zm17 0h8v9h-8Z"/></g>
+  </defs>
+  <rect width="600" height="360" fill="url(#sky)"/>
+  <circle cx="108" cy="100" r="53" fill="#ffedb9"/>
+  <path fill="#e3f5f7" d="M-20 100q16-10 42-11 40-48 83 0 24 1 36 11ZM447 101q24-9 36-9 29-20 46 0 22-1 35 9Z"/>
+  <path d="M0 194h38v-30h54v32h61v-27h61v191H0Zm409-9h37v25h66v-37h60v-13h28v200H409Z" fill="#7dafcc"/>
+  <g fill="#5c92b6" stroke="#5c92b6"><use href="#tower" x="66" y="296"/><use href="#tower" x="474" y="315"/></g>
+  <path fill="#3d759f" d="M0 226h60v20h50v-16h63v58h249v-49h44v8h56v-38h78v151H0Z"/>
+  <use href="#windows" x="16" y="242"/><use href="#windows" x="542" y="228"/>
+  <path fill="#235376" d="M0 298h86v-24h79v47h262v-35h49v16h84v-33h40v91H0Z"/>
+  <rect x="115" y="106" width="370" height="187" rx="35" fill="#193d62" filter="url(#shadow)" opacity=".32"/>
+  <rect x="115" y="85" width="370" height="190" rx="35" fill="#fcfcfa"/>
+  <g fill="#162f48" font-family="Arial,sans-serif">
+    <circle cx="157" cy="133" r="7" fill="#ed6045"/>
+    <text x="177" y="140" font-size="21" font-weight="bold">Entwicklung</text>
+    <text x="145" y="216" font-size="55" letter-spacing="-2" font-weight="bold">01:24:36</text>
+  </g>
+  <circle cx="418" cy="198" r="34" fill="#1e5ab4"/>
+  <rect x="405" y="185" width="26" height="26" fill="#fff" rx="3"/>
+</svg>
