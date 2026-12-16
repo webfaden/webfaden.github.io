@@ -3,6 +3,7 @@ const toggle = document.querySelector('#theme');
 const preference = matchMedia('(prefers-color-scheme: dark)');
 function setTheme(dark) {
   root.dataset.theme = dark ? 'dark' : 'light';
+  document.querySelector('meta[name="theme-color"]').content = dark ? '#171716' : '#faf9f6';
   toggle.setAttribute('aria-pressed', String(dark));
 }
 let customTheme;
