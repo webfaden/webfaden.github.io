@@ -1,10 +1,10 @@
 // Only the project overview belongs in this cache. Other Pages projects may
 // share this origin, so leave unlisted URLs and unrelated caches alone.
 const prefix = 'webfaden-overview-';
-const cacheName = prefix + 'v1';
+const cacheName = prefix + 'v2';
 const files = [
   '/', '/manifest.webmanifest', '/style.css', '/theme.js', '/pwa.js', '/thread.js',
-  '/faden.svg', '/haushalt.svg', '/bildwerk.svg', '/timetracker.svg', '/klarzeigen.svg',
+  '/faden.svg', '/haushalt.svg', '/bildwerk.svg', '/intervalltimer.svg', '/klarzeigen.svg',
   '/icons/app-192.png', '/icons/app-512.png', '/icons/maskable.png', '/icons/apple-touch-icon.png'
 ];
 

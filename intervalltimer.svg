@@ -13,13 +13,18 @@
   <path fill="#3d759f" d="M0 226h60v20h50v-16h63v58h249v-49h44v8h56v-38h78v151H0Z"/>
   <use href="#windows" x="16" y="242"/><use href="#windows" x="542" y="228"/>
   <path fill="#235376" d="M0 298h86v-24h79v47h262v-35h49v16h84v-33h40v91H0Z"/>
-  <rect x="115" y="106" width="370" height="187" rx="35" fill="#193d62" filter="url(#shadow)" opacity=".32"/>
-  <rect x="115" y="85" width="370" height="190" rx="35" fill="#fcfcfa"/>
-  <g fill="#162f48" font-family="Arial,sans-serif">
-    <circle cx="157" cy="133" r="7" fill="#ed6045"/>
-    <text x="177" y="140" font-size="21" font-weight="bold">Entwicklung</text>
-    <text x="145" y="216" font-size="55" letter-spacing="-2" font-weight="bold">01:24:36</text>
+  <rect x="123" y="94" width="354" height="203" rx="38" fill="#193d62" filter="url(#shadow)" opacity=".32"/>
+  <rect x="123" y="75" width="354" height="210" rx="38" fill="#262247"/>
+  <g fill="none" stroke-width="12">
+    <circle cx="221" cy="180" r="67" stroke="#48416f"/>
+    <circle cx="221" cy="180" r="67" stroke="#b4a2ff" stroke-dasharray="308 421" transform="rotate(-90 221 180)" stroke-linecap="round"/>
   </g>
-  <circle cx="418" cy="198" r="34" fill="#1e5ab4"/>
-  <rect x="405" y="185" width="26" height="26" fill="#fff" rx="3"/>
+  <circle cx="179" cy="128" r="6" fill="#ffd68e"/>
+  <g font-family="Arial,sans-serif" fill="#fffaf5">
+    <text x="221" y="191" font-size="35" text-anchor="middle" font-weight="bold">00:22</text>
+    <text x="320" y="144" font-size="20" fill="#cec5ff">Halten</text>
+    <text x="320" y="180" font-size="33" font-weight="bold">30 s</text>
+    <path d="M320 199h118" stroke="#625c84" stroke-width="2"/>
+    <text x="320" y="228" font-size="18" fill="#ffd68e">Wechseln · 10 s</text>
+  </g>
 </svg>
