@@ -17,24 +17,42 @@ Nach der ersten erfolgreichen Online-Einrichtung sind die Projektübersicht,
 die Illustrationen und die Projektdetails auch offline verfügbar. Die Links
 führen auf andere Domains. Die einzelnen Apps verwalten ihre Daten selbst.
 
-`manifest.webmanifest` legt App-Name, Icons und Startadresse fest.
-`sw.js` speichert nur die dort aufgeführten Dateien. Online werden aktuelle
-Dateien abgerufen und für den nächsten Offline-Start zwischengespeichert.
-Bei einer neuen Datei auch die Liste `files` in `sw.js` ergänzen und die
-Cache-Version erhöhen. Zum Testen nach der ersten Aktivierung des Service
-Workers den Browser offline schalten und die Startseite neu laden.
+## Ein Projekt aufnehmen
 
-## Projekte pflegen
+1. Einen `article` aus [index.html](index.html) kopieren. Eine dauerhafte, eindeutige ID aus Kleinbuchstaben, Zahlen und Bindestrichen vergeben. Anzeigename, URL, Kategorie, Symbol, Kurztext, Detailtext und Vorschau anpassen. Bei Umbenennung die ID erhalten. Pins sind lokal an diese ID gebunden.
+2. In [style.css](style.css) die Farben für Karte, Schnellzugriff und Dialog gemeinsam festlegen. Das Vorschaubild nutzt derzeit eine Illustration. Für Screenshots nur neutrale Beispieldaten verwenden, Bildpfad und Abmessungen anpassen und den Ausschnitt bei 360 und 540 Pixeln prüfen.
+3. Eine freigegebene Historie in `releases/<id>.json` ablegen. Die aktuelle Fassung steht zuerst. Beispiele im [Verlauf von Bildwerk](releases/bildwerk.json). Der Titel ist vom Repository-Namen unabhängig.
+4. Bei einem öffentlichen Feed zusätzlich `data-feed="https://example.org/releases.json"` am Artikel setzen. Der Server muss lesende anonyme CORS-Anfragen von der Übersicht erlauben. Bei jedem Öffnen der Infoansicht lädt sie die aktuellen Daten ohne Cookies nach. Fällt der Abruf aus, bleibt die mitgelieferte Historie lesbar. Keine privaten Zugangsdaten einbetten.
+5. Ohne CORS die freigegebene Datei beim Release im selben Format aktualisieren und die Übersicht neu ausliefern. Auch bei einer direkten Quelle den Offline-Stand regelmäßig erneuern.
 
-In `index.html` steht pro Projekt ein `article` im Abschnitt `.projects`.
-Für eine App mit Direktlink den Aufbau von Bildwerk kopieren, für einen
-Direktlink mit zusätzlichen Projektdetails den von Klarzeigen. ID, Titel, Illustration, Beschreibung und
-gegebenenfalls Zieladresse anpassen. Die Illustrationen haben das Format 600 × 360.
-Die Seite ruft keine Daten von GitHub ab. Neue Repositories erscheinen
-erst nach einem manuellen Eintrag.
+## Datenformat
 
-## Veröffentlichung
+```json
+{
+  "schema": 1,
+  "id": "beispiel",
+  "releases": [
+    {
+      "version": "1.0.0",
+      "date": "2026-01-15",
+      "changes": ["Die erste Ausgabe ist verfügbar."]
+    }
+  ]
+}
+```
 
-Der Branch `gh-pages` enthält die ausgelieferte Seite direkt im Wurzelverzeichnis.
-Änderungen an `main` nach dem Testen auf `gh-pages` übernehmen. Der bisherige
-React-Entwurf bleibt in der Git-Historie erhalten.
+Der Dienst liefert die vollständige Historie mit stabiler Kennung, eindeutigen Versionsnamen und echten Kalendertagen. Die Liste beginnt mit der neuesten Veröffentlichung, auch am selben Tag. Fehlende frühere Versionen oder Änderungen der Reihenfolge führen zum Rückfall auf die mitgelieferte Fassung.
+
+Die vier bisherigen Projekte verwenden freigegebene lokale Auszüge aus Versionsnotizen, veröffentlichten Paketen und Bereitstellungsdaten. Bei alten Einträgen ohne belegte Nummer oder ohne Veröffentlichungstag ist das entsprechende Feld ausnahmsweise `null`. Der Haushaltsverlauf folgt der korrigierten historischen Zählung. Teststände erscheinen nur, wenn sie tatsächlich auf der öffentlichen Adresse liefen.
+
+## Prüfung und Auslieferung
+
+Nach Änderungen an ausgelieferten Dateien `node tools/offline.mjs` ausführen und die aktualisierte [sw.js](sw.js) mit übernehmen. Die Dateiliste und die Cache-Kennung entstehen aus den statischen Dateien. Neue Fassungen werden erst nach erfolgreicher Installation und dem Schließen alter Fenster aktiv. Die Offline-Übersicht berührt keine fremden App-Caches.
+
+- `node tools/offline.mjs --check` prüft die Aktualität der Offline-Dateien.
+- `node tests/ui.mjs` startet einen lokalen Testserver mit temporären Browserprofilen. Voraussetzung ist Playwright Core mit Chromium. Bei externer Installation `PLAYWRIGHT_MODULE` und `BROWSER_EXECUTABLE` setzen.
+- `openspec validate project-cards --strict` prüft die [aktive Änderung](openspec/changes/project-cards/proposal.md).
+
+Geprüft am 18.12.2026 mit Node.js 24.24.0, Playwright Core 1.56.1, Chromium 141 und OpenSpec 1.6.0. Die lokale Prüfung umfasst 320 bis 1280 Pixel, Touchsimulation, Tastatur, parallele Tabs, blockierten Speicher, externe Versionsdaten, Offline-Neustart sowie fehlgeschlagene und wiederholte Updates. Die gestalterische Abnahme und ein Test auf einem echten Mobilgerät stehen aus.
+
+`main` enthält den Entwicklungsstand. Die Veröffentlichung erfolgt nach Prüfung über den Branch `gh-pages` aus dem Wurzelverzeichnis. Bei einer Rücknahme den letzten guten Stand durch einen neuen Commit wiederherstellen und die Offline-Dateien erneut prüfen.
