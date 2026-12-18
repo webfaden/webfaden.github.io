@@ -1,0 +1,146 @@
+import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
+import { createServer } from 'node:http';
+import { readFile } from 'node:fs/promises';
+const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT_MODULE || 'playwright-core');
+const types = {js:'text/javascript', css:'text/css', html:'text/html', svg:'image/svg+xml', png:'image/png', webmanifest:'application/manifest+json', json:'application/json'};
+let upgrade = '';
+const server = createServer(async (req,res) => {
+  const path = new URL(req.url,'http://localhost').pathname;
+  const file = path === '/' ? 'index.html' : path.slice(1);
+  const type = types[file.split('.').pop()];
+  try {
+    if (!type || !/^[\w./-]+$/.test(file) || file.includes('..')) throw Error();
+    let data = await readFile(new URL('../' + file, import.meta.url));
+    if (upgrade && file === 'sw.js') data = data.toString().replace("prefix + '", "prefix + 'next-");
+    if (upgrade === 'broken' && file === 'releases/bildwerk.json') data = '<html>Fehler</html>';
+    res.writeHead(200, {'Content-Type': type + '; charset=utf-8'}).end(data);
+  } catch { res.writeHead(404).end(); }
+});
+await new Promise(resolve => server.listen(0,'127.0.0.1',resolve));
+const url = 'http://127.0.0.1:' + server.address().port;
+const browser = await chromium.launch({executablePath:process.env.BROWSER_EXECUTABLE || undefined});
+try {
+  const context = await browser.newContext();
+  const page = await context.newPage();
+  page.setDefaultTimeout(2500);
+  await page.goto(url);
+  assert.equal(await page.locator('a[href*="github.com"]').count(), 0);
+  assert.equal(await page.locator('article a[target="_blank"][rel~="noopener"]').count(), 4);
+  console.log('Projektlinks OK');
+  const byName = name => page.getByRole('button',{name,exact:true});
+  await byName('Bildwerk anpinnen').click();
+  await byName('Klarzeigen anpinnen').click();
+  await page.reload();
+  const pins = page.getByRole('region',{name:'Angepinnt'});
+  assert.equal(await pins.getByRole('link').count(),2);
+  assert.equal(await pins.locator('a[target="_blank"][rel~="noopener"]').count(),2);
+  await byName('Bildwerk lösen').press('Enter');
+  assert.equal(await pins.getByRole('link').count(),1);
+  await page.getByRole('searchbox').fill('Training');
+  assert.deepEqual(await page.locator('article:visible').evaluateAll(cards=>cards.map(c=>c.id)),['intervalltimer']);
+  await page.getByRole('searchbox').fill('');
+  console.log('Pins und Suche OK');
+  for (const [name,version] of [['Bildwerk','0.3.2'],['Klarzeigen','1.5.0'],['Intervalltimer','1.4.0'],['Ein bisschen Haushalt','0.55.0-test.125']]) {
+    const info = byName('Informationen zu ' + name);
+    await info.click();
+    const modal = page.getByRole('dialog',{name});
+    await modal.getByText(version,{exact:false}).first().waitFor();
+    assert.ok(await modal.locator('time').count() >= 3);
+    await page.keyboard.press('Escape');
+    assert.ok(await info.evaluate(b=>b===document.activeElement));
+  }
+  console.log('Projektinformationen und Fokus OK');
+  await page.evaluate(()=>navigator.serviceWorker.ready.then(()=>true));
+  await page.reload();
+  await page.context().setOffline(true);
+  await page.reload();
+  await byName('Informationen zu Intervalltimer').click();
+  await page.getByText('Version 1.4.0',{exact:true}).waitFor();
+  await byName('Schließen').click();
+  await page.context().setOffline(false);
+  await byName('Klarzeigen lösen').click();
+  assert.equal(await pins.count(),0);
+  console.log('Offline-Neustart und Lösen OK');
+  for(const width of [320,360,390,540,768,1024,1280]){
+    await page.setViewportSize({width,height:900});
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Überbreite '+width);
+    if(process.env.SHOTS && [390,540,1280].includes(width)){
+      if (width === 540) await byName('Dunkelmodus').click();
+      await page.screenshot({path:'../webfaden-'+width+'.png',fullPage:true});
+    }
+  }
+  console.log('320–1280 px OK');
+  const sibling = await page.context().newPage();
+  await sibling.goto(url);
+  await Promise.all([byName('Bildwerk anpinnen').click(),sibling.getByRole('button',{name:'Klarzeigen anpinnen'}).click()]);
+  await page.reload();
+  assert.equal(await pins.getByRole('link').count(),2);
+  await sibling.close();
+  await page.setViewportSize({width:540,height:1000});
+  if(process.env.SHOTS) await page.screenshot({path:'../webfaden-pins.png'});
+  await page.context().route('https://*.chatgpt.site/**',route=>route.fulfill({body:'Ziel'}));
+  const opened = page.waitForEvent('popup');
+  await page.locator('#bildwerk img').click({force:true});
+  const popup = await opened;
+  await popup.waitForLoadState();
+  assert.equal(await popup.evaluate(()=>window.opener),null);
+  await popup.close();
+  await page.locator('#bildwerk').evaluate(card=>card.dataset.feed='/feed.json');
+  const stored = JSON.parse(await readFile(new URL('../releases/bildwerk.json',import.meta.url)));
+  let feed = {...stored,releases:stored.releases.slice(1,3)};
+  await page.route('**/feed.json',r=>r.fulfill({json:feed}));
+  const openHistory = async () => {
+    await byName('Informationen zu Bildwerk').click();
+    await page.waitForFunction(()=>document.querySelector('#history-state').textContent.startsWith('Gespeicherter'));
+    await page.getByText('Version 0.3.2',{exact:true}).waitFor();
+    await byName('Schließen').click();
+  };
+  await openHistory();
+  feed = {...stored,id:'anderes-projekt'};
+  await openHistory();
+  feed = {...stored,releases:[{version:'1.0.0',date:'2026-12-17',changes:['Neue Ausgabe']},...stored.releases.slice(0,3)]};
+  await byName('Informationen zu Bildwerk').click();
+  await page.getByText('Neue Ausgabe').waitFor();
+  if (process.env.SHOTS) await page.screenshot({path:'../webfaden-dialog.png'});
+  await byName('Schließen').click();
+  console.log('Mehrere Tabs, separates Fenster und Versionsabruf OK');
+  const installUpdate = () => page.evaluate(async () => {
+    const reg = await navigator.serviceWorker.ready;
+    return new Promise((resolve,reject) => {
+      const timer = setTimeout(()=>reject(Error('Update fehlt')),6000);
+      reg.addEventListener('updatefound',()=>{
+        const worker=reg.installing;
+        worker.addEventListener('statechange',()=>{
+          if (['installed','redundant'].includes(worker.state)) {
+            clearTimeout(timer);
+            resolve(worker.state);
+          }
+        });
+      },{once:true});
+      reg.update().catch(reject);
+    });
+  });
+  upgrade='broken';
+  assert.equal(await installUpdate(),'redundant');
+  await context.setOffline(true);
+  await page.reload();
+  await byName('Informationen zu Bildwerk').click();
+  await page.getByText('Version 0.3.2',{exact:true}).waitFor();
+  await context.setOffline(false);
+  upgrade='ready';
+  assert.equal(await installUpdate(),'installed');
+  await page.close();
+  const reopened = await context.newPage();
+  await reopened.goto(url);
+  assert.equal(await reopened.locator('#pins a').count(),2);
+  console.log('Fehlgeschlagenes Update, Wiederholung und Neustart OK');
+  const touch=await browser.newContext({hasTouch:true,viewport:{width:360,height:780},reducedMotion:'reduce'});
+  const small=await touch.newPage();
+  await small.addInitScript(()=>Object.defineProperty(window,'localStorage',{get(){throw Error('blocked')}}));
+  await small.goto(url);
+  await small.getByRole('button',{name:'Klarzeigen anpinnen'}).tap();
+  assert.equal(await small.locator('#pins a').count(),1);
+  assert.ok(await small.getByText(/Browser erlaubt/).isVisible());
+  console.log('Touch und blockierter Speicher OK');
+} finally { await browser.close(); server.close(); }

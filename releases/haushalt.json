@@ -1,0 +1,237 @@
+{
+  "schema": 1,
+  "id": "haushalt",
+  "releases": [
+    {
+      "version": "0.55.0-test.125",
+      "date": "2026-12-15",
+      "changes": [
+        "Gerätebenachrichtigungen entfallen. Fällige Aufgaben und Wiedervorlagen bleiben auf „Heute“ sichtbar."
+      ]
+    },
+    {
+      "version": "0.55.0-test.124",
+      "date": "2026-12-15",
+      "changes": [
+        "Beschriftungen auf Fotos können eine farbige Kontur erhalten. Rahmen und Hintergrund sitzen auch bei mehreren Zeilen gleichmäßig."
+      ]
+    },
+    {
+      "version": "0.49.0",
+      "date": "2026-11-05",
+      "changes": [
+        "Die Spielwiese kann ihre Einstellungen einschließlich eigener Farben und Navigation als Datei übertragen."
+      ]
+    },
+    {
+      "version": "0.48.0-rc.1",
+      "date": "2026-11-05",
+      "changes": [
+        "Gespeicherte Animationen lassen sich nach Bestätigung löschen. Pro Person sind bis zu drei Konfigurationen möglich."
+      ]
+    },
+    {
+      "version": "0.26.0",
+      "date": "2026-10-28",
+      "changes": [
+        "Kleine Änderungen lassen die übrige Ansicht stehen. Die Suche behält beim Aktualisieren den Fokus."
+      ]
+    },
+    {
+      "version": "0.25.0",
+      "date": "2026-10-27",
+      "changes": [
+        "Die Suche in der Spielwiese findet Abschnitte und eigene Suchbegriffe."
+      ]
+    },
+    {
+      "version": "0.24.0",
+      "date": "2026-10-27",
+      "changes": [
+        "Der seitliche Wegweiser zeigt den aktuellen Abschnitt und lässt sich in der Breite anpassen."
+      ]
+    },
+    {
+      "version": "0.23.0",
+      "date": "2026-10-27",
+      "changes": [
+        "Die Käuferauswahl filtert die Liste und gilt auch für neue Artikel."
+      ]
+    },
+    {
+      "version": "0.22.0",
+      "date": "2026-10-27",
+      "changes": [
+        "Beim Filtern der Einkaufsliste lassen sich mehrere Personen auswählen."
+      ]
+    },
+    {
+      "version": "0.21.0",
+      "date": "2026-10-27",
+      "changes": [
+        "Einkäufe können einer oder mehreren Personen zugeordnet werden."
+      ]
+    },
+    {
+      "version": "0.20.0",
+      "date": "2026-10-27",
+      "changes": [
+        "Mehrere Personen können die gemeinsame Erledigung einer Aufgabe bestätigen."
+      ]
+    },
+    {
+      "version": "0.19.0",
+      "date": "2026-10-27",
+      "changes": [
+        "Eigene Farbschemata und Animationseinstellungen werden pro Person synchronisiert."
+      ]
+    },
+    {
+      "version": "0.18.0",
+      "date": "2026-10-27",
+      "changes": [
+        "Die Kopfzeile zeigt die laufende Aufgabe und bietet eine Pausentaste."
+      ]
+    },
+    {
+      "version": "0.17.0",
+      "date": "2026-10-27",
+      "changes": [
+        "Änderungen erscheinen direkt nach dem lokalen Speichern und werden im Hintergrund übertragen."
+      ]
+    },
+    {
+      "version": "0.16.0",
+      "date": "2026-10-26",
+      "changes": [
+        "Die Zeitmessung einer Aufgabe lässt sich starten, pausieren und fortsetzen."
+      ]
+    },
+    {
+      "version": "0.15.0",
+      "date": "2026-10-26",
+      "changes": [
+        "Raumfilter helfen auf „Heute“ und in der Aufgabenliste bei der Auswahl."
+      ]
+    },
+    {
+      "version": "0.14.0",
+      "date": "2026-10-26",
+      "changes": [
+        "Animationen und Raumfilter lassen sich getrennt anpassen."
+      ]
+    },
+    {
+      "version": "0.13.0",
+      "date": "2026-10-26",
+      "changes": [
+        "Aufgaben, Einkauf und Dialoge verwenden einheitliche Symbole."
+      ]
+    },
+    {
+      "version": "0.12.0",
+      "date": "2026-10-26",
+      "changes": [
+        "Jede Person kann ihr bevorzugtes Datumsformat wählen."
+      ]
+    },
+    {
+      "version": "0.11.0",
+      "date": "2026-10-26",
+      "changes": [
+        "Anstehende Aufgaben werden nach Datum, Frist und Name sortiert."
+      ]
+    },
+    {
+      "version": "0.10.0",
+      "date": "2026-10-26",
+      "changes": [
+        "Wiederkehrende Aufgaben wechseln zwischen zwei Personen, auf Wunsch in einem festen Verhältnis."
+      ]
+    },
+    {
+      "version": "0.9.1",
+      "date": "2026-10-26",
+      "changes": [
+        "Entwürfe für verschiedene Farbschemata bleiben getrennt."
+      ]
+    },
+    {
+      "version": "0.9.0",
+      "date": "2026-10-26",
+      "changes": [
+        "Vier Farben lassen sich mit Vorschau aufeinander abstimmen."
+      ]
+    },
+    {
+      "version": "0.8.0",
+      "date": "2026-10-25",
+      "changes": [
+        "Eigene Farbschemata zeigen die tatsächliche Hintergrundfarbe in der Auswahl."
+      ]
+    },
+    {
+      "version": "0.7.0",
+      "date": "2026-10-25",
+      "changes": [
+        "Monatliche Zeitfenster und drei eigene Farbschemata stehen zur Auswahl."
+      ]
+    },
+    {
+      "version": "0.6.0",
+      "date": "2026-10-25",
+      "changes": [
+        "Schritte und Unteraufgaben werden getrennt angezeigt und lassen sich verschieben."
+      ]
+    },
+    {
+      "version": "0.5.0",
+      "date": "2026-10-25",
+      "changes": [
+        "Die eigenen Aufgaben stehen zuerst. Die Suche sitzt direkt unter dem Personenfilter."
+      ]
+    },
+    {
+      "version": "0.4.1",
+      "date": "2026-10-25",
+      "changes": [
+        "Mitteilungen bleiben beim Überfahren und bei Tastaturfokus länger sichtbar."
+      ]
+    },
+    {
+      "version": "0.4.0",
+      "date": "2026-10-24",
+      "changes": [
+        "Ein Haken bestätigt den Abschluss einer Aufgabe."
+      ]
+    },
+    {
+      "version": "0.3.0",
+      "date": "2026-10-24",
+      "changes": [
+        "Die Personenauswahl braucht weniger Platz auf mittelgroßen Bildschirmen."
+      ]
+    },
+    {
+      "version": "0.2.1",
+      "date": "2026-10-24",
+      "changes": [
+        "Die Schnelleingabe bleibt nach dem Hinzufügen aktiv und behält bei Fehlern den Entwurf."
+      ]
+    },
+    {
+      "version": "0.2.0",
+      "date": "2026-10-24",
+      "changes": [
+        "Gemeinsame Haushalte können Daten synchronisieren und Einkäufe in Gruppen organisieren."
+      ]
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-10-24",
+      "changes": [
+        "Aufgaben, Personen, Räume und Zuständigkeiten lassen sich lokal planen."
+      ]
+    }
+  ]
+}

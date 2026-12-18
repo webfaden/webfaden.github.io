@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "id": "klarzeigen",
+  "releases": [
+    {
+      "version": null,
+      "date": "2026-12-16",
+      "changes": [
+        "Eine eigene Seite prüft und aktualisiert den Offline-Start. Gespeicherte Karten bleiben dabei erhalten."
+      ]
+    },
+    {
+      "version": "1.5.0",
+      "date": "2026-11-30",
+      "changes": [
+        "Karten lassen sich duplizieren und mit eigenen Textfarben, Hintergründen und blinkender Schrift gestalten."
+      ]
+    },
+    {
+      "version": "1.4.0",
+      "date": "2026-11-30",
+      "changes": [
+        "Einzelne Karten lassen sich in der Vorschau und während der Anzeige direkt auswählen."
+      ]
+    },
+    {
+      "version": "1.3.0",
+      "date": "2026-11-30",
+      "changes": [
+        "Mit „Einmal zeigen“ kannst du eine Angabe vorzeigen, ohne sie zu speichern."
+      ]
+    },
+    {
+      "version": "1.2.0",
+      "date": "2026-11-30",
+      "changes": [
+        "Ein Schnellstart-Link öffnet eine vorbereitete Sammlung direkt."
+      ]
+    },
+    {
+      "version": "1.1.0",
+      "date": "2026-11-30",
+      "changes": [
+        "Die letzte Änderung der Reihenfolge lässt sich rückgängig machen."
+      ]
+    },
+    {
+      "version": "1.0.0",
+      "date": "2026-11-30",
+      "changes": [
+        "Persönliche Angaben können als große Karten für einen Termin vorbereitet und gezeigt werden."
+      ]
+    }
+  ]
+}

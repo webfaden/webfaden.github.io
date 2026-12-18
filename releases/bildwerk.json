@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "id": "bildwerk",
+  "releases": [
+    {
+      "version": "0.3.2",
+      "date": "2026-12-16",
+      "changes": [
+        "Die Aktualisierungsseite repariert die Offline-Version, ohne Entwürfe zu entfernen."
+      ]
+    },
+    {
+      "version": "0.3.1",
+      "date": "2026-12-16",
+      "changes": [
+        "Ein Fehler beim erneuten Öffnen der App wurde behoben."
+      ]
+    },
+    {
+      "version": "0.3.0",
+      "date": "2026-12-15",
+      "changes": [
+        "Mehrere Fotos öffnen direkt die Collage-Vorlagen. Hilfslinien erleichtern das Ausrichten der Bilder."
+      ]
+    },
+    {
+      "version": "0.2.0",
+      "date": null,
+      "changes": [
+        "Fünf Collage-Vorlagen, ein Handwerkzeug und Größenvorschläge für den Export sind hinzugekommen."
+      ]
+    },
+    {
+      "version": "0.1.0",
+      "date": null,
+      "changes": [
+        "Fotos lassen sich mit Ebenen, Formen, Text und Markern bearbeiten und mit Verlauf speichern."
+      ]
+    }
+  ]
+}
