@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="360" viewBox="0 0 600 360">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#ef8096"/><stop offset=".62" stop-color="#ffbf9b"/><stop offset="1" stop-color="#ffdfae"/></linearGradient>
+    <linearGradient id="dawn" x2="0" y2="1"><stop stop-color="#ef8c94"/><stop offset="1" stop-color="#ffdeb4"/></linearGradient>
+    <filter id="shadow" x="-60%" y="-50%" width="220%" height="220%"><feGaussianBlur stdDeviation="14"/></filter>
+    <clipPath id="screen"><rect x="128" y="59" width="344" height="148" rx="12"/></clipPath>
+    <g id="balloon">
+      <path d="M-6 39v-9h12v9Zm0-13Q-30 3-23-14a25 25 0 0 1 46 0Q30 3 6 26Z" fill="#bc344c"/>
+      <path d="M-3 26Q-19-24 0-29 19-24 3 26Z" fill="#fff3cb"/>
+    </g>
+  </defs>
+  <rect width="600" height="360" fill="url(#sky)"/>
+  <circle cx="109" cy="98" r="64" fill="#ffdfa1"/>
+  <path fill="#ffdec5" d="M-15 135q27-10 41-9 24-21 49-3l62 12ZM389 100q31-12 64-11 24-23 51 3l34 8Z"/>
+  <use href="#balloon" transform="translate(515 70) scale(.8)"/>
+  <use href="#balloon" transform="translate(562 113) scale(.43)"/>
+  <path fill="#e7727e" d="M0 197 66 137l81 44 31-23 269 52 75-31 34 8 44-34v207H0Z"/>
+  <path fill="#c85270" d="M0 161q74 7 142 58l281 33 55-41 42 13 80-28v164H0Z"/>
+  <path fill="#9c4565" d="M0 250q128 59 258 15t342-32v127H0Z"/>
+  <path fill="#613959" d="M0 282q83-8 212 37t388-42v83H0Z"/>
+  <rect x="110" y="60" width="380" height="276" rx="28" fill="#30172a" opacity=".42" filter="url(#shadow)"/>
+  <rect x="110" y="42" width="380" height="274" rx="28" fill="#2b2138"/>
+  <g clip-path="url(#screen)">
+    <path fill="url(#dawn)" d="M128 59h344v148H128Z"/>
+    <circle cx="202" cy="114" r="37" fill="#fff2b7"/>
+    <path fill="#fff0d4" d="M123 102q19-7 32-6 12-10 29 2l27 4Zm111 21 55-4 35 4Z"/>
+    <path fill="#ee877d" d="M128 143l42-12 19 9 44-15 50 13 64-28 65 23 37-9 23 19v64H128Z"/>
+    <path fill="#c75165" d="M128 128q76 32 122 22t92-6q57 10 130-37v100H128Z"/>
+    <use href="#balloon" transform="translate(397 97) scale(.84)"/>
+    <use href="#balloon" transform="translate(361 123) scale(.39)"/>
+    <path fill="#943757" d="M128 194q63-43 161-23t183-25v61H128Z"/>
+    <path fill="#542d4b" d="M128 159q60 0 129 28t215-20v40H128Z"/>
+    <circle cx="300" cy="133" r="34" fill="#281931" opacity=".62"/>
+    <path d="m292 118 22 15-22 15Z" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>
+  </g>
+  <path d="M129 225h343" stroke="#cabcca" stroke-width="6" stroke-dasharray="2 12"/>
+  <rect x="128" y="237" width="118" height="29" rx="5" fill="#fa788d"/>
+  <rect x="251" y="237" width="139" height="29" rx="5" fill="#ffc388"/>
+  <rect x="395" y="237" width="77" height="29" rx="5" fill="#fa788d"/>
+  <rect x="128" y="272" width="344" height="25" rx="5" fill="#5c4d7e"/>
+  <path d="M141 284h12l4-4 4 9 5-12 4 14 4-9 5 5 3-4 7 3 4-4 4 4 6-7 5 10 5-11 5 12 4-9 6 7 6-4h14l4-4 4 9 5-12 4 14 4-9 5 5 3-4 7 3 4-4 4 4 6-7 5 10 5-11 5 12 4-9 6 7 6-4h24l4-4 4 9 5-12 4 14 4-9 5 5 3-4 7 3 4-4 4 4 6-7 5 10 5-11 5 12 4-9 6 7 6-4h16" fill="none" stroke="#d4bdff" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M284 215h20v9l-10 8-10-8Z" fill="#fff"/>
+  <path d="M294 223v78" stroke="#fff" stroke-width="4"/>
+</svg>

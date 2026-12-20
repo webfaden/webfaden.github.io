@@ -3,7 +3,7 @@
   "name": "webfaden – Meine Projekte",
   "short_name": "webfaden",
   "lang": "de",
-  "description": "Meine Web-Apps für Haushalt, Bildbearbeitung, Intervalltraining und persönliche Infokarten.",
+  "description": "Meine Web-Apps für Haushalt, Foto- und Videobearbeitung, Intervalltraining, persönliche Infokarten und Lernen.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

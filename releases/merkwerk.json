@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "id": "merkwerk",
+  "releases": [
+    {
+      "version": "1.1.1",
+      "date": "2026-12-21",
+      "changes": [
+        "Die öffentliche Website lässt sich nach dem ersten vollständigen Laden auch ohne Netz wieder öffnen.",
+        "Die Einstellungen zeigen an, sobald die Offline-Dateien bereit sind."
+      ]
+    },
+    {
+      "version": "1.1.0",
+      "date": "2026-12-21",
+      "changes": [
+        "Europa mit 51 Länderprofilen, Flaggen und einer interaktiven Karte entdecken.",
+        "Neun Spielarten kombinieren, von Wissenskarten und Paaren bis zur Reise über Landgrenzen.",
+        "Eigene Länderauswahl und Aufgaben als Vorlage speichern. Geänderte Fakten gelten für alle neuen Runden.",
+        "Verwechslungen nachvollziehen und schwierige Aufgaben gezielt wiederholen. Die Sicherung enthält auch den Europa-Lernstand."
+      ]
+    },
+    {
+      "version": "1.0.1",
+      "date": "2026-12-20",
+      "changes": [
+        "Nach einer falschen Auswahl siehst du, zu welcher Frage oder zu welchem Foto deine Antwort passt.",
+        "Bei Hauptstadtfragen steht das passende Land direkt neben der gewählten Stadt.",
+        "Die Auswahl zwischen Personen und Fakten heißt jetzt Eingabevorlage.",
+        "Unter dem App-Namen siehst du die laufende Version. Den Verlauf findest du auch in den Einstellungen."
+      ]
+    },
+    {
+      "version": "1.0.0",
+      "date": "2026-12-20",
+      "changes": [
+        "Eigene Stapel und Karten mit Fotos, Fragen und Zusatzinfos anlegen.",
+        "Mit Selbstbewertung oder Multiple Choice lernen und fällige Karten wiederholen.",
+        "Offline üben und den Lernstand lokal sichern."
+      ]
+    }
+  ]
+}

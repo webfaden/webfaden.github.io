@@ -141,10 +141,12 @@ async function showDetails(card) {
   dialog.querySelector('h2').textContent = title(card);
   dialog.querySelector('#description').textContent = card.querySelector('.about').textContent;
   dialog.querySelector('a').href = link(card).href;
-  status.textContent = 'Versionen werden geladen…';
+  const isPrivate = card.hasAttribute('data-private');
+  status.textContent = isPrivate ? 'Der Versionsverlauf ist privat.' : 'Versionen werden geladen…';
   historyList.replaceChildren();
   dialog.showModal();
   dialog.scrollTop = 0;
+  if (isPrivate) return;
   let saved;
   try {
     saved = await getHistory('./releases/' + id + '.json',id,signal,true);

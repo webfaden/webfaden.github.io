@@ -22,13 +22,28 @@ const url = 'http://127.0.0.1:' + server.address().port;
 const browser = await chromium.launch({executablePath:process.env.BROWSER_EXECUTABLE || undefined});
 try {
   const context = await browser.newContext();
+  const privateRequests = [];
+  context.on('request', request => {
+    if (new URL(request.url()).hostname === 'schnipsel.zestyoasis64.chatgpt.site') privateRequests.push(request.url());
+  });
+  await context.route('https://*.chatgpt.site/**',route=>route.fulfill({body:'Ziel'}));
   const page = await context.newPage();
   page.setDefaultTimeout(2500);
   await page.goto(url);
   assert.equal(await page.locator('a[href*="github.com"]').count(), 0);
-  assert.equal(await page.locator('article a[target="_blank"][rel~="noopener"]').count(), 4);
+  assert.equal(await page.locator('article a[target="_blank"][rel~="noopener"][rel~="noreferrer"]').count(), 6);
+  for (const [id,query] of [['merkwerk','Europa'],['schnipsel','Videobearbeitung']]) {
+    await page.getByRole('searchbox').fill(query);
+    const link = page.locator('article:visible h2 a');
+    assert.equal(await link.getAttribute('href'), 'https://' + id + '.zestyoasis64.chatgpt.site/');
+  }
+  await page.getByRole('searchbox').fill('');
   console.log('Projektlinks OK');
   const byName = name => page.getByRole('button',{name,exact:true});
+  await page.locator('#schnipsel h2').getByText('Privat').waitFor();
+  await byName('Schnipsel anpinnen').click();
+  await page.locator('#pins').getByText('Privat').waitFor();
+  await byName('Schnipsel lösen').click();
   await byName('Bildwerk anpinnen').click();
   await byName('Klarzeigen anpinnen').click();
   await page.reload();
@@ -41,7 +56,7 @@ try {
   assert.deepEqual(await page.locator('article:visible').evaluateAll(cards=>cards.map(c=>c.id)),['intervalltimer']);
   await page.getByRole('searchbox').fill('');
   console.log('Pins und Suche OK');
-  for (const [name,version] of [['Bildwerk','0.3.2'],['Klarzeigen','1.5.0'],['Intervalltimer','1.4.0'],['Ein bisschen Haushalt','0.55.0-test.125']]) {
+  for (const [name,version] of [['Bildwerk','0.3.2'],['Klarzeigen','1.5.0'],['Intervalltimer','1.4.0'],['Ein bisschen Haushalt','0.55.0-test.125'],['Merkwerk','1.1.1']]) {
     const info = byName('Informationen zu ' + name);
     await info.click();
     const modal = page.getByRole('dialog',{name});
@@ -50,6 +65,16 @@ try {
     await page.keyboard.press('Escape');
     assert.ok(await info.evaluate(b=>b===document.activeElement));
   }
+  const checkPrivate = async () => {
+    await byName('Informationen zu Schnipsel').click();
+    const modal = page.getByRole('dialog',{name:'Schnipsel'});
+    await modal.getByText('Der Versionsverlauf ist privat.').waitFor();
+    assert.equal(await modal.getByRole('listitem').count(),0);
+    assert.equal(await modal.getByRole('link').getAttribute('href'),'https://schnipsel.zestyoasis64.chatgpt.site/');
+    assert.deepEqual(privateRequests,[]);
+    await byName('Schließen').click();
+  };
+  await checkPrivate();
   console.log('Projektinformationen und Fokus OK');
   await page.evaluate(()=>navigator.serviceWorker.ready.then(()=>true));
   await page.reload();
@@ -58,13 +83,24 @@ try {
   await byName('Informationen zu Intervalltimer').click();
   await page.getByText('Version 1.4.0',{exact:true}).waitFor();
   await byName('Schließen').click();
+  await byName('Informationen zu Merkwerk').click();
+  await page.getByText('Version 1.1.1',{exact:true}).waitFor();
+  await byName('Schließen').click();
+  await checkPrivate();
+  assert.ok(await page.locator('#merkwerk img, #schnipsel img').evaluateAll(images =>
+    images.length === 2 && images.every(image => image.complete && image.naturalWidth > 0)));
   await page.context().setOffline(false);
   await byName('Klarzeigen lösen').click();
   assert.equal(await pins.count(),0);
   console.log('Offline-Neustart und Lösen OK');
-  for(const width of [320,360,390,540,768,1024,1280]){
+  for(const width of [320,360,390,451,540,768,1024,1280]){
     await page.setViewportSize({width,height:900});
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Überbreite '+width);
+    if(width===451){
+      await page.evaluate(()=>document.documentElement.style.fontSize='200%');
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Überbreite bei doppelter Schrift');
+      await page.evaluate(()=>document.documentElement.style.removeProperty('font-size'));
+    }
     if(process.env.SHOTS && [390,540,1280].includes(width)){
       if (width === 540) await byName('Dunkelmodus').click();
       await page.screenshot({path:'../webfaden-'+width+'.png',fullPage:true});
@@ -79,7 +115,6 @@ try {
   await sibling.close();
   await page.setViewportSize({width:540,height:1000});
   if(process.env.SHOTS) await page.screenshot({path:'../webfaden-pins.png'});
-  await page.context().route('https://*.chatgpt.site/**',route=>route.fulfill({body:'Ziel'}));
   const opened = page.waitForEvent('popup');
   await page.locator('#bildwerk img').click({force:true});
   const popup = await opened;

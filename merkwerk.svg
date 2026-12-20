@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="360" viewBox="0 0 600 360">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#6acbdc"/><stop offset=".58" stop-color="#d0eddf"/><stop offset="1" stop-color="#ffe2ad"/></linearGradient>
+    <linearGradient id="river" x2=".2" y2="1"><stop stop-color="#6bc7c9"/><stop offset="1" stop-color="#29849c"/></linearGradient>
+    <filter id="shadow" x="-60%" y="-50%" width="220%" height="220%"><feGaussianBlur stdDeviation="13"/></filter>
+    <g id="block">
+      <path d="M0 0v-48h76V0Z" fill="#ecbd8d"/>
+      <path d="M-3-47l10-17h62l10 17Z" fill="#49647b"/>
+      <path d="M13-51v-7h9v7m25 0v-7h9v7" fill="#ffefcb"/>
+      <path d="M10-36h53m-53 18h53" stroke="#996956" stroke-width="10" stroke-dasharray="8 7"/>
+    </g>
+    <g id="tree"><path d="M0 0v-28" stroke="#204550" stroke-width="5"/><circle cy="-44" r="26" fill="#237785"/><circle cx="-8" cy="-49" r="20" fill="#44958a"/></g>
+  </defs>
+  <rect width="600" height="360" fill="url(#sky)"/>
+  <circle cx="490" cy="90" r="53" fill="#fff3bc"/>
+  <path fill="#f3f8dc" d="M4 96q28-16 43-14 40-48 83-1 35-6 68 15Zm387 11q29-15 58-10 37-30 70-2 27-1 57 12Z"/>
+  <path fill="#90c4bf" d="M0 189q135-73 271-3t329-10v115H0Z"/>
+  <path fill="#689eac" d="M0 158h39v31h53v-16h43v23h79v64H0Zm373 33h48v24h64v-28h29v-33h33v39h53v69H373Z"/>
+  <g transform="translate(453 221)" fill="#2a5061">
+    <path d="M-64 4q44-51 53-154h22Q20-47 64 4H43Q0-60-43 4Zm44-58h40L0-108Z" fill-rule="evenodd"/>
+    <path d="M-7-150l7-21 7 21Zm-42 119v-8h98v8Zm16-37v-7h66v7Z"/>
+    <path d="M0-162v-25m-11 60 22 17-28 22 36 21" fill="none" stroke="#2a5061" stroke-width="4"/>
+  </g>
+  <use href="#block" x="30" y="221"/><use href="#block" x="105" y="226"/>
+  <use href="#block" x="521" y="227"/><use href="#tree" x="36" y="245"/><use href="#tree" x="511" y="240"/>
+  <path fill="url(#river)" d="M0 242h600v118H0Z"/>
+  <path fill="#316179" d="M0 222h600v48h-35q-7-22-60-22t-60 22h-30q-7-22-60-22t-60 22h-95q-7-22-60-22t-60 22H0Z"/>
+  <path d="M0 223h600" stroke="#ffc598" stroke-width="9"/>
+  <path stroke="#bce6cf" stroke-width="4" stroke-linecap="round" fill="none" d="M55 288h57m292 6h64m15-22h40m-41 22h10m-48 24h43m-22 14h58m-404-6h65"/>
+  <g transform="rotate(-10 260 182)">
+    <rect x="118" y="82" width="260" height="218" rx="22" fill="#072939" opacity=".28" filter="url(#shadow)"/>
+    <rect x="118" y="66" width="260" height="218" rx="22" fill="#fff6d5"/>
+    <rect x="136" y="85" width="223" height="136" rx="10" fill="#ffb571"/>
+  </g>
+  <g transform="rotate(5 271 180)">
+    <rect x="146" y="78" width="251" height="228" rx="22" fill="#123548" opacity=".3" filter="url(#shadow)"/>
+    <rect x="146" y="62" width="251" height="228" rx="22" fill="#fff"/>
+    <rect x="190" y="93" width="162" height="108" rx="8" fill="#f1f3f8"/>
+    <path fill="#244ca0" d="M244 93v108h-46q-8 0-8-8v-92q0-8 8-8Z"/>
+    <path fill="#ef474e" d="M298 93h46q8 0 8 8v92q0 8-8 8h-46Z"/>
+    <text x="271" y="258" text-anchor="middle" fill="#153f56" font-family="Arial,sans-serif" font-weight="bold" font-size="47">Paris</text>
+    <circle cx="374" cy="255" r="33" fill="#15936f" stroke="#fff" stroke-width="6"/>
+    <path d="m360 255 10 10 18-21" fill="none" stroke="white" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+  </g>
+</svg>

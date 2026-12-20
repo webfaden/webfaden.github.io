@@ -43,7 +43,11 @@ führen auf andere Domains. Die einzelnen Apps verwalten ihre Daten selbst.
 
 Der Dienst liefert die vollständige Historie mit stabiler Kennung, eindeutigen Versionsnamen und echten Kalendertagen. Die Liste beginnt mit der neuesten Veröffentlichung, auch am selben Tag. Fehlende frühere Versionen oder Änderungen der Reihenfolge führen zum Rückfall auf die mitgelieferte Fassung.
 
-Die vier bisherigen Projekte verwenden freigegebene lokale Auszüge aus Versionsnotizen, veröffentlichten Paketen und Bereitstellungsdaten. Bei alten Einträgen ohne belegte Nummer oder ohne Veröffentlichungstag ist das entsprechende Feld ausnahmsweise `null`. Der Haushaltsverlauf folgt der korrigierten historischen Zählung. Teststände erscheinen nur, wenn sie tatsächlich auf der öffentlichen Adresse liefen.
+Bei älteren Projekten stammen die Einträge aus freigegebenen Versionsnotizen, veröffentlichten Paketen und Bereitstellungsdaten. Ohne belegte Nummer oder Veröffentlichungstag ist das entsprechende Feld dort ausnahmsweise `null`. Der Haushaltsverlauf folgt der korrigierten historischen Zählung. Teststände erscheinen nur, wenn sie tatsächlich auf der öffentlichen Adresse liefen.
+
+Für Merkwerk bei jeder Freigabe die öffentliche `releases.json` der App unverändert nach [releases/merkwerk.json](releases/merkwerk.json) übernehmen. Die Übersicht verwendet diesen Stand auch offline.
+
+Bei privaten Projekten nur die ausdrücklich freigegebenen Angaben aufnehmen. Wie bei Schnipsel den Artikel mit `data-private` und den Link mit dem sichtbaren Hinweis „Privat“ kennzeichnen. Die Übersicht übernimmt den Hinweis auch beim Anpinnen. Die lokale JSON-Datei enthält dann eine leere Liste `releases`. Der Offline-Generator weist Versionseinträge und `data-feed` bei solchen Karten zurück. Die Zugriffskontrolle liegt beim Zielprojekt.
 
 ## Prüfung und Auslieferung
 
@@ -53,6 +57,6 @@ Nach Änderungen an ausgelieferten Dateien `node tools/offline.mjs` ausführen u
 - `node tests/ui.mjs` startet einen lokalen Testserver mit temporären Browserprofilen. Voraussetzung ist Playwright Core mit Chromium. Bei externer Installation `PLAYWRIGHT_MODULE` und `BROWSER_EXECUTABLE` setzen.
 - `openspec validate project-cards --strict` prüft die [aktive Änderung](openspec/changes/project-cards/proposal.md).
 
-Geprüft am 18.12.2026 mit Node.js 24.24.0, Playwright Core 1.56.1, Chromium 141 und OpenSpec 1.6.0. Die lokale Prüfung umfasst 320 bis 1280 Pixel, Touchsimulation, Tastatur, parallele Tabs, blockierten Speicher, externe Versionsdaten, Offline-Neustart sowie fehlgeschlagene und wiederholte Updates. Die gestalterische Abnahme und ein Test auf einem echten Mobilgerät stehen aus.
+Geprüft am 21.12.2026 unter Windows mit [Node.js 24.24.0](https://nodejs.org/en/blog/release/v24.24.0) aus der 24er-LTS-Linie, [Playwright Core 1.66.1](https://github.com/microsoft/playwright/releases/tag/v1.66.1), [Edge 159.0.4402.72](https://learn.microsoft.com/en-us/deployedge/microsoft-edge-relnote-stable-channel) und [OpenSpec 2.4.1](https://github.com/Fission-AI/OpenSpec/releases/tag/v2.4.1). Die lokale Prüfung umfasst 320 bis 1280 Pixel, Touchsimulation, Tastatur, parallele Tabs, blockierten Speicher, die Kennzeichnung privater Projekte, externe Versionsdaten, Offline-Neustart sowie fehlgeschlagene und wiederholte Updates. Die gestalterische Abnahme und ein Test auf einem echten Mobilgerät stehen aus.
 
 `main` enthält den Entwicklungsstand. Die Veröffentlichung erfolgt nach Prüfung über den Branch `gh-pages` aus dem Wurzelverzeichnis. Bei einer Rücknahme den letzten guten Stand durch einen neuen Commit wiederherstellen und die Offline-Dateien erneut prüfen.

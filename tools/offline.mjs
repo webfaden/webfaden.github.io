@@ -6,10 +6,13 @@ const read = path => readFile(new URL(path,root));
 const html = (await read('index.html')).toString();
 const files = new Set(['/']);
 for (const [,path] of html.matchAll(/(?:src|href)="([^"#:/]+(?:\/[^"#:]*)?)"/g)) files.add('/'+path);
-for (const [,id] of html.matchAll(/<article id="([a-z0-9-]+)"/g)) {
+for (const [,id,attributes] of html.matchAll(/<article id="([a-z0-9-]+)"([^>]*)>/g)) {
   const name = 'releases/' + id + '.json';
   const history = JSON.parse(await read(name));
-  if(history.id !== id || history.schema !== 1 || !history.releases.length) throw Error(name);
+  if(history.id !== id || history.schema !== 1 || !Array.isArray(history.releases)) throw Error(name);
+  if (/\sdata-private\b/.test(attributes)) {
+    if (history.releases.length || /\sdata-feed\b/.test(attributes)) throw Error('Private Versionsdaten: ' + id);
+  } else if (!history.releases.length) throw Error(name);
   files.add('/'+name);
 }
 const manifest = JSON.parse(await read('manifest.webmanifest'));
