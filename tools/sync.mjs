@@ -1,21 +1,18 @@
 // Run on a trusted checkout. Fetch only the public feeds approved for this directory.
 import { readFile,writeFile } from 'node:fs/promises';
-import { validate,checkUpdate,older } from '../release-data.js';
+import { validate,checkUpdate } from '../release-data.js';
+
+import { publishedSnapshot } from './published.mjs';
 
 const root = new URL('../',import.meta.url);
 const html = await readFile(new URL('index.html',root),'utf8');
 const read = async url => JSON.parse(await readFile(url,'utf8'));
 const save = (url,data) => writeFile(url,JSON.stringify(data,null,2)+'\n');
 const feeds = ['bildwerk','intervalltimer','klarzeigen','merkwerk'];
-const [mode,file] = process.argv.slice(2);
-if (mode === '--schnipsel' && file) {
-  // The operator supplies the locally verified package after its private deployment.
-  const snapshot = new URL('releases/schnipsel.json',root);
-  const {version,date} = (await read(file)).releases[0];
-  const { current } = await read(snapshot);
-  validate({schema:1,id:'schnipsel',releases:[{version,date,changes:['Privat']}]},'schnipsel');
-  if (older(version,current.version) || date < current.date) throw Error('Veralteter Stand');
-  await save(snapshot,{schema:1,id:'schnipsel',current:{version,date},releases:[]});
+const [mode,file,confirmed] = process.argv.slice(2);
+if (file && ['--schnipsel','--haushalt'].includes(mode)) {
+  const snapshot = new URL('releases/' + mode.slice(2) + '.json',root);
+  await save(snapshot,publishedSnapshot(await read(snapshot),await read(file),confirmed));
 } else if (!mode) {
   for (const id of feeds) {
     const article = html.split('<article id="' + id + '"')[1]?.split('</article>')[0];
@@ -38,5 +35,5 @@ if (mode === '--schnipsel' && file) {
       process.exitCode = 1;
     }
   }
-} else throw Error('Aufruf: node tools/sync.mjs [--schnipsel <lokale releases.json>]');
+} else throw Error('Aufruf: node tools/sync.mjs [--schnipsel <Datei> | --haushalt <Datei> <Produktionsnummer>]');
 await import('./offline.mjs');
