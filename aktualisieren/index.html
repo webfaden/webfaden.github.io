@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Übersicht aktualisieren · webfaden</title>
+  <link rel="icon" href="../faden.svg" type="image/svg+xml">
+  <style>
+    * {box-sizing:border-box}
+    body {margin:0; display:grid; min-height:100svh; place-items:center; background:#faf9f6; color:#1d1d1b; font:1rem/1.5 system-ui,sans-serif}
+    main {width:min(90%,27rem); margin-block:2rem}
+    h1 {font-size:clamp(1.7rem,5vw,2.1rem); letter-spacing:-.05em; line-height:1.15}
+    a,button {display:inline-block; padding:.75rem 1.25rem; border:0; border-radius:2rem; background:#1d1d1b; color:white; font:inherit; font-weight:600; text-decoration:none; cursor:pointer}
+    button:disabled {opacity:.65; cursor:progress}
+    :focus-visible {outline:3px solid #eb522c; outline-offset:3px}
+    [hidden] {display:none}
+    @media(prefers-color-scheme:dark) {body {background:#171716; color:#f8f6f1} a,button {background:#f8f6f1;color:#171716}}
+  </style>
+  <script defer src="update.js"></script>
+</head>
+<body>
+  <main>
+    <img src="../faden.svg" width="56" height="46" alt="webfaden">
+    <h1>Projektübersicht aktualisieren</h1>
+    <p>Die neue Übersicht wird für die Offline-Nutzung gespeichert. Deine angepinnten Projekte bleiben erhalten.</p>
+    <p role="status"></p>
+    <button>Jetzt aktualisieren</button>
+    <a href="../" hidden>Übersicht öffnen</a>
+    <noscript>Bitte aktiviere JavaScript für die Aktualisierung.</noscript>
+  </main>
+</body>
+</html>

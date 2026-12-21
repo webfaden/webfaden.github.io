@@ -3,6 +3,14 @@
   "id": "webfaden",
   "releases": [
     {
+      "version": "1.0.1",
+      "date": "2026-12-21",
+      "changes": [
+        "Zeigt eine ältere Installation noch nicht alle Projekte, lässt sich die Übersicht separat aktualisieren. Angepinnte Projekte bleiben erhalten.",
+        "Auf kleinen Bildschirmen stehen Nummer und Datum dichter am Projekttitel."
+      ]
+    },
+    {
       "version": "1.0.0",
       "date": "2026-12-21",
       "changes": [

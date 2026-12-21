@@ -7,7 +7,7 @@ const types = {js:'text/javascript', css:'text/css', html:'text/html', svg:'imag
 let upgrade = '';
 const server = createServer(async (req,res) => {
   const path = new URL(req.url,'http://localhost').pathname;
-  const file = path === '/' ? 'index.html' : path.slice(1);
+  const file = path.slice(1) + (path.endsWith('/') ? 'index.html' : '');
   const type = types[file.split('.').pop()];
   try {
     if (!type || !/^[\w./-]+$/.test(file) || file.includes('..')) throw Error();
@@ -200,6 +200,14 @@ try {
   await context.setOffline(false);
   upgrade='ready';
   assert.equal(await installUpdate(),'installed');
+  const repair = await context.newPage();
+  repair.setDefaultTimeout(7500);
+  await repair.goto(url + '/aktualisieren/');
+  await repair.getByRole('button',{name:'Jetzt aktualisieren'}).click();
+  await repair.getByRole('link',{name:'Übersicht öffnen'}).click();
+  await repair.locator('#merkwerk .version').waitFor();
+  assert.equal(await repair.locator('#pins a').count(),2);
+  await repair.close();
   await page.close();
   const reopened = await context.newPage();
   await reopened.goto(url);

@@ -1,9 +1,9 @@
 // Only the project overview belongs in this cache. Other Pages projects may
 // share this origin, so leave unlisted URLs and unrelated caches alone.
 const prefix = 'webfaden-overview-';
-const cacheName = prefix + 'f282272b2fb0fe91';
+const cacheName = prefix + '58bb376c8318e80e';
 const checksums = {
-  "/releases.json": "e4c2ebe5df82740e55cfa462dc911a96033302a4c49e50c70f51fc95f4962999",
+  "/releases.json": "5cfedb53d89a6d6c7c354fc10457a6618016207b4096cb80a69e952413cb7850",
   "/releases/haushalt.json": "906b2b6828254509a9946f69bd4957e2584686483f196b124dd199f15cd69b6c",
   "/releases/bildwerk.json": "caf19fa80192924f5310b3b5bb0565d12910a226e7a6178a11165fa8d761f2a0",
   "/releases/intervalltimer.json": "8e031041e2176fceeb1e908c4f5023451d3f222465b059a21adff6af50fca1bf",
@@ -77,4 +77,12 @@ self.addEventListener('fetch', event => {
   if (!files.includes(path)) return;
   event.respondWith(caches.match(new URL(path, url.origin).href, {cacheName})
     .then(stored => stored || fetch(request)));
+});
+
+// Only an explicit request from the network-only update page may activate early.
+self.addEventListener('message', event => {
+  const updatePage = new URL('aktualisieren/',self.registration.scope);
+  if (event.data === 'activate-directory' && event.source?.url === updatePage.href) {
+    event.waitUntil(self.skipWaiting());
+  }
 });

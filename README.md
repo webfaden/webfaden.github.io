@@ -9,6 +9,8 @@ Um die PWA lokal zu testen, im Projektordner
 
 ## Installation und Offline-Nutzung
 
+Falls eine ältere Installation noch Projekte vermissen lässt, die [Übersicht aktualisieren](https://webfaden.github.io/aktualisieren/). Dieser Einstieg kommt direkt aus dem Netz. Nach ausdrücklicher Auswahl kann ein fertig heruntergeladenes Update auch bei geöffneten Fenstern aktiviert werden. Pins bleiben erhalten.
+
 Die Schaltfläche „Installieren“ öffnet den Systemdialog, wenn der Browser ihn
 anbietet. Sonst zeigt sie die Schritte für das Browsermenü. Die installierte
 App öffnet sich im eigenen Fenster und blendet die Schaltfläche aus.
@@ -54,7 +56,7 @@ Die [eigene Historie](releases.json) und die Dateien in [releases](releases/) be
 
 ## Prüfung und Auslieferung
 
-Nach Änderungen an ausgelieferten Dateien `node tools/offline.mjs` ausführen und die aktualisierte [sw.js](sw.js) mit übernehmen. Die Dateiliste und die Cache-Kennung entstehen aus den statischen Dateien. Neue Fassungen werden erst nach erfolgreicher Installation und dem Schließen alter Fenster aktiv. Die Offline-Übersicht berührt keine fremden App-Caches.
+Nach Änderungen an ausgelieferten Dateien `node tools/offline.mjs` ausführen und die aktualisierte [sw.js](sw.js) mit übernehmen. Die Dateiliste und die Cache-Kennung entstehen aus den statischen Dateien. Neue Fassungen werden nach erfolgreicher Installation aktiv, sobald alte Fenster geschlossen sind oder die Aktualisierung ausdrücklich bestätigt wurde. Die Offline-Übersicht berührt keine fremden App-Caches.
 
 - `node tools/offline.mjs --check` prüft die Aktualität der Offline-Dateien.
 - `node tests/ui.mjs` startet einen lokalen Testserver mit temporären Browserprofilen. Voraussetzung ist Playwright Core mit Chromium. Bei externer Installation `PLAYWRIGHT_MODULE` und `BROWSER_EXECUTABLE` setzen.
