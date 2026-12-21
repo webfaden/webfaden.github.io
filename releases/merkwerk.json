@@ -3,6 +3,13 @@
   "id": "merkwerk",
   "releases": [
     {
+      "version": "1.2.1",
+      "date": "2026-12",
+      "changes": [
+        "Die fünf Lernstufen heißen Holz, Bronze, Silber, Gold und Diamant. Du beginnst mit vier Antworten auf Holz und übst auf Bronze mit sechs. Deine erreichte Stufe und deine Termine bleiben erhalten."
+      ]
+    },
+    {
       "version": "1.2.0",
       "date": "2026-12",
       "changes": [
