@@ -3,6 +3,17 @@
   "id": "merkwerk",
   "releases": [
     {
+      "version": "1.2.0",
+      "date": "2026-12",
+      "changes": [
+        "Bronze, Bronze+, Silber, Gold und Diamant zeigen deinen Fortschritt je Abfrage. Für den Aufstieg brauchst du drei richtige Antworten, die letzte nach mindestens einer Woche Abstand.",
+        "Verwechslungen helfen bei der Auswahl der nächsten Aufgaben. Wenn du mehr Hilfe brauchst, behältst du den erreichten Kartenwert.",
+        "Speichere Entwürfe ohne Stapel und übe dieselbe Karte in mehreren Stapeln mit eigenen Lernzielen.",
+        "Auf der Europakarte bekommst du für erkundete Länder Farbe. Tagesziel und Lernserie entfallen.",
+        "Neue Versionen warten auf einen passenden Zeitpunkt, wenn du gerade lernst oder etwas bearbeitest."
+      ]
+    },
+    {
       "version": "1.1.3",
       "date": "2026-12",
       "changes": [
