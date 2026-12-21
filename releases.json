@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "id": "webfaden",
+  "releases": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-21",
+      "changes": [
+        "Alle sechs Projektkarten zeigen Version und Veröffentlichungsdatum.",
+        "Dreimaliges Antippen der Nummer öffnet den Verlauf. Bei privaten Apps bleibt er geschützt."
+      ]
+    }
+  ]
+}

@@ -21,3 +21,15 @@ Die Übersicht MUST Projektinformationen mit belegten Veröffentlichungen anzeig
 #### Scenario: Aktualisierung nicht verfügbar
 - **WHEN** die entfernte Historie fehlt oder ungültig ist
 - **THEN** bleibt die mitgelieferte Historie verfügbar und das Projekt erreichbar
+
+#### Scenario: Nummer am Titel
+- **WHEN** eine Person die Übersicht aufruft
+- **THEN** zeigt jede Karte die aktuelle dreiteilige Versionsnummer und das Veröffentlichungsdatum des verlinkten Stands
+
+#### Scenario: Versionsnummer bedienen
+- **WHEN** die Nummer dreimal schnell angeklickt oder angetippt oder per Tastatur aktiviert wird
+- **THEN** öffnet sich die Historie als Dialog und der Kartenziel-Link bleibt geschlossen
+
+#### Scenario: Privat markierte Anwendung
+- **WHEN** eine private App in der Übersicht steht
+- **THEN** erscheinen nur freigegebene Metadaten ohne Abruf der privaten Historie

@@ -27,8 +27,10 @@ try {
     if (new URL(request.url()).hostname === 'schnipsel.zestyoasis64.chatgpt.site') privateRequests.push(request.url());
   });
   await context.route('https://*.chatgpt.site/**',route=>route.fulfill({body:'Ziel'}));
+  await context.route('https://raw.githubusercontent.com/**',route=>route.abort());
   const page = await context.newPage();
-  page.setDefaultTimeout(2500);
+  page.setDefaultTimeout(5000);
+  page.on('pageerror', e => console.error(e.message));
   await page.goto(url);
   assert.equal(await page.locator('a[href*="github.com"]').count(), 0);
   assert.equal(await page.locator('article a[target="_blank"][rel~="noopener"][rel~="noreferrer"]').count(), 6);
@@ -39,6 +41,36 @@ try {
   }
   await page.getByRole('searchbox').fill('');
   console.log('Projektlinks OK');
+  for (const id of ['haushalt','bildwerk','klarzeigen','intervalltimer','merkwerk','schnipsel']) {
+    const snapshot = JSON.parse(await readFile(new URL('../releases/' + id + '.json',import.meta.url)));
+    const {version,date} = snapshot.current || snapshot.releases[0];
+    const row = page.locator('#' + id + ' .release');
+    assert.equal(await row.locator('button').innerText(), version);
+    assert.equal(await row.locator('time').getAttribute('datetime'), date);
+  }
+  const triple = async (target, version, touch=false) => {
+    const button = target.locator(version);
+    if (touch) {
+      await button.tap();
+      await button.tap();
+      assert.equal(await target.getByRole('dialog').count(), 0);
+      await button.tap();
+    } else {
+      await button.dblclick();
+      assert.equal(await target.getByRole('dialog').count(), 0);
+      await button.blur();
+      await button.click({clickCount:3});
+    }
+    await target.getByRole('dialog').waitFor();
+    await target.keyboard.press('Escape');
+    assert.ok(await button.evaluate(b => b === document.activeElement));
+    await button.press('Enter');
+    await target.getByRole('dialog').waitFor();
+    await target.keyboard.press('Escape');
+  };
+  await triple(page, '.brand .version');
+  await triple(page, '#bildwerk .version');
+  assert.equal(context.pages().length,1);
   const byName = name => page.getByRole('button',{name,exact:true});
   await page.locator('#schnipsel h2').getByText('Privat').waitFor();
   await byName('Schnipsel anpinnen').click();
@@ -134,9 +166,11 @@ try {
   await openHistory();
   feed = {...stored,id:'anderes-projekt'};
   await openHistory();
-  feed = {...stored,releases:[{version:'1.0.0',date:'2026-12-17',changes:['Neue Ausgabe']},...stored.releases.slice(0,3)]};
+  const nextVersion = (Number(stored.releases[0].version.split('.')[0])+1) + '.0.0';
+  feed = {...stored,releases:[{version:nextVersion,date:stored.releases[0].date,changes:['Neue Ausgabe']},...stored.releases]};
   await byName('Informationen zu Bildwerk').click();
   await page.getByText('Neue Ausgabe').waitFor();
+  assert.equal(await page.locator('#bildwerk .version').innerText(), nextVersion);
   if (process.env.SHOTS) await page.screenshot({path:'../webfaden-dialog.png'});
   await byName('Schließen').click();
   console.log('Mehrere Tabs, separates Fenster und Versionsabruf OK');
@@ -161,7 +195,8 @@ try {
   await context.setOffline(true);
   await page.reload();
   await byName('Informationen zu Bildwerk').click();
-  await page.getByText('Version 0.3.2',{exact:true}).waitFor();
+  await page.getByText('Neue Ausgabe').waitFor();
+  assert.equal(await page.locator('#bildwerk .version').innerText(),nextVersion);
   await context.setOffline(false);
   upgrade='ready';
   assert.equal(await installUpdate(),'installed');
@@ -171,9 +206,11 @@ try {
   assert.equal(await reopened.locator('#pins a').count(),2);
   console.log('Fehlgeschlagenes Update, Wiederholung und Neustart OK');
   const touch=await browser.newContext({hasTouch:true,viewport:{width:360,height:780},reducedMotion:'reduce'});
+  await touch.route('https://raw.githubusercontent.com/**',route=>route.abort());
   const small=await touch.newPage();
   await small.addInitScript(()=>Object.defineProperty(window,'localStorage',{get(){throw Error('blocked')}}));
   await small.goto(url);
+  await triple(small, '#merkwerk .version', true);
   await small.getByRole('button',{name:'Klarzeigen anpinnen'}).tap();
   assert.equal(await small.locator('#pins a').count(),1);
   assert.ok(await small.getByText(/Browser erlaubt/).isVisible());

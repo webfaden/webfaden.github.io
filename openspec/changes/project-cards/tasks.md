@@ -4,3 +4,8 @@
 - [x] 1.3 Infoansicht und Versionsdaten einbinden
 - [x] 1.4 Offline-Start und Darstellung prüfen
 - [ ] 1.5 Abnahme der Gestaltung durch den Nutzer
+
+## 2. Versionsanzeige
+- [x] 2.1 Dreiteilige Nummern und Daten aus den Quellen in den Karten anzeigen
+- [x] 2.2 Dreifachklick, Tastatur, Offline-Stand und privaten Verlauf prüfen
+- [x] 2.3 Öffentliche Quellen gegen die ausgelieferten Daten abgleichen

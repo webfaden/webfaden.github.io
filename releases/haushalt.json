@@ -3,17 +3,11 @@
   "id": "haushalt",
   "releases": [
     {
-      "version": "0.55.0-test.125",
+      "version": "0.55.0",
       "date": "2026-12-15",
       "changes": [
-        "Gerätebenachrichtigungen entfallen. Fällige Aufgaben und Wiedervorlagen bleiben auf „Heute“ sichtbar."
-      ]
-    },
-    {
-      "version": "0.55.0-test.124",
-      "date": "2026-12-15",
-      "changes": [
-        "Beschriftungen auf Fotos können eine farbige Kontur erhalten. Rahmen und Hintergrund sitzen auch bei mehreren Zeilen gleichmäßig."
+        "0.55.0-test.125 · Gerätebenachrichtigungen entfallen. Fällige Aufgaben und Wiedervorlagen bleiben auf „Heute“ sichtbar.",
+        "0.55.0-test.124 · Beschriftungen auf Fotos können eine farbige Kontur erhalten. Rahmen und Hintergrund sitzen auch bei mehreren Zeilen gleichmäßig."
       ]
     },
     {
@@ -24,10 +18,10 @@
       ]
     },
     {
-      "version": "0.48.0-rc.1",
+      "version": "0.48.0",
       "date": "2026-11-05",
       "changes": [
-        "Gespeicherte Animationen lassen sich nach Bestätigung löschen. Pro Person sind bis zu drei Konfigurationen möglich."
+        "0.48.0-rc.1 · Gespeicherte Animationen lassen sich nach Bestätigung löschen. Pro Person sind bis zu drei Konfigurationen möglich."
       ]
     },
     {

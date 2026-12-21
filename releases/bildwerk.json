@@ -3,38 +3,94 @@
   "id": "bildwerk",
   "releases": [
     {
+      "version": "0.7.1",
+      "date": "2026-12-21",
+      "changes": [
+        "Die Versionsnummer steht in kleiner Schrift neben dem Bildwerk-Logo. Drei schnelle Klicks oder Berührungen öffnen die Versionshistorie.",
+        "Bei jeder Version siehst du das Datum und eine Liste der Änderungen."
+      ]
+    },
+    {
+      "version": "0.7.0",
+      "date": "2026-12-20",
+      "changes": [
+        "In der Collage siehst du die Dateinamen bei der Fotoauswahl und unter „Bildgröße“.",
+        "Ersetze, drehe oder dupliziere ein ausgewähltes Foto direkt am Bild.",
+        "Die Ebenenliste zeigt Miniaturen. Mit dem Auge blendest du Ebenen aus, mit dem Schloss schützt du sie vor Änderungen.",
+        "Vergleiche vor dem Download dein Bild mit dem Export im Vollbild. Für JPEG und WebP kannst du eine maximale Dateigröße festlegen."
+      ]
+    },
+    {
+      "version": "0.6.0",
+      "date": "2026-12-20",
+      "changes": [
+        "Prüfe Details vor dem Download. Zoome mit Strg und Mausrad oder zwei Fingern in die Exportvorschau. Die Prozentzahl bringt dich auf 100 %.",
+        "Neben „Bildebene“ siehst du das ausgewählte Foto am Namen. Der optionale Auswahlrahmen zeigt seine Position im Bild und bleibt beim Export unsichtbar."
+      ]
+    },
+    {
+      "version": "0.5.1",
+      "date": "2026-12-20",
+      "changes": [
+        "Die Versionsnummer oben am Bildwerk-Logo öffnet diese Übersicht.",
+        "Auf schmalen Bildschirmen kannst du durch den ganzen Editor scrollen. Am Ende der Ebenenliste und des Verlaufs scrollt die Seite weiter."
+      ]
+    },
+    {
+      "version": "0.5.0",
+      "date": "2026-12-20",
+      "changes": [
+        "Neue Reihen und Spalten starten in Originalgröße. Du kannst alle Fotos an einem bestimmten Bild ausrichten oder die Breiten und Höhen addieren.",
+        "Vergleiche die Anordnungen mit deinen Fotos und speichere eigene Vorlagen. Hilfslinien zeigen gleiche Abstände.",
+        "Fixiere Sichtfenster, tausche Fotos im Rahmen aus und prüfe weiße Ränder vor dem Entfernen.",
+        "Vergrößere und verkleinere die Bildfläche an verschiedenen Seiten in einem Schritt. Große Projekte unterstützen bis zu 160 Megapixel und 16.384 Pixel je Seite."
+      ]
+    },
+    {
+      "version": "0.4.0",
+      "date": "2026-12-20",
+      "changes": [
+        "Eine Reihe passt sich der Höhe deiner Fotos an, eine Spalte der Breite. Auch bei gemischten Formaten bleiben die Bilder vollständig sichtbar.",
+        "Wähle einen festen Bildabstand und bestimme für jede Seite, wie viel zusätzlicher Platz frei bleiben soll. Die Vorschau zeigt sofort die Gesamtgröße.",
+        "Unter „Bildfläche → Erweitern“ kannst du auch nachträglich einzelne Ränder in Pixeln hinzufügen."
+      ]
+    },
+    {
       "version": "0.3.2",
       "date": "2026-12-16",
       "changes": [
-        "Die Aktualisierungsseite repariert die Offline-Version, ohne Entwürfe zu entfernen."
+        "Wenn die App nicht mehr startet, kannst du die Offline-Version aktualisieren. Deine Entwürfe bleiben erhalten."
       ]
     },
     {
       "version": "0.3.1",
       "date": "2026-12-16",
       "changes": [
-        "Ein Fehler beim erneuten Öffnen der App wurde behoben."
+        "Der Offline-Speicher verwendet jetzt die direkte Startadresse. Das behebt einen Fehler beim erneuten Öffnen der App."
       ]
     },
     {
       "version": "0.3.0",
       "date": "2026-12-15",
       "changes": [
-        "Mehrere Fotos öffnen direkt die Collage-Vorlagen. Hilfslinien erleichtern das Ausrichten der Bilder."
+        "Wähle beim Öffnen mehrere Fotos aus und starte direkt mit einer Collage-Vorlage.",
+        "Fotos rasten an den Kanten der Bildfläche und anderer Fotos ein. Hilfslinien zeigen die Ausrichtung. Mit Alt kannst du Fotos frei verschieben.",
+        "Du kannst den Link zu Bildwerk teilen. Jede Person bearbeitet ihre Fotos auf dem eigenen Gerät.",
+        "Die Versionshistorie erreichst du am unteren Bildschirmrand."
       ]
     },
     {
       "version": "0.2.0",
-      "date": null,
+      "date": "2026-12-15",
       "changes": [
-        "Fünf Collage-Vorlagen, ein Handwerkzeug und Größenvorschläge für den Export sind hinzugekommen."
+        "Fünf Collage-Vorlagen mit einstellbaren Abständen und Farben, automatische Erweiterung der Bildfläche, Handwerkzeug, Pixelzoom und Größenvorschläge beim Export."
       ]
     },
     {
       "version": "0.1.0",
-      "date": null,
+      "date": "2026-12-15",
       "changes": [
-        "Fotos lassen sich mit Ebenen, Formen, Text und Markern bearbeiten und mit Verlauf speichern."
+        "Erste Version mit Ebenen, Text, Formen und Markern. Projekte lassen sich mit Verlauf speichern und offline weiterbearbeiten."
       ]
     }
   ]

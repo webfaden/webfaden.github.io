@@ -22,8 +22,7 @@ führen auf andere Domains. Die einzelnen Apps verwalten ihre Daten selbst.
 1. Einen `article` aus [index.html](index.html) kopieren. Eine dauerhafte, eindeutige ID aus Kleinbuchstaben, Zahlen und Bindestrichen vergeben. Anzeigename, URL, Kategorie, Symbol, Kurztext, Detailtext und Vorschau anpassen. Bei Umbenennung die ID erhalten. Pins sind lokal an diese ID gebunden.
 2. In [style.css](style.css) die Farben für Karte, Schnellzugriff und Dialog gemeinsam festlegen. Das Vorschaubild nutzt derzeit eine Illustration. Für Screenshots nur neutrale Beispieldaten verwenden, Bildpfad und Abmessungen anpassen und den Ausschnitt bei 360 und 540 Pixeln prüfen.
 3. Eine freigegebene Historie in `releases/<id>.json` ablegen. Die aktuelle Fassung steht zuerst. Beispiele im [Verlauf von Bildwerk](releases/bildwerk.json). Der Titel ist vom Repository-Namen unabhängig.
-4. Bei einem öffentlichen Feed zusätzlich `data-feed="https://example.org/releases.json"` am Artikel setzen. Der Server muss lesende anonyme CORS-Anfragen von der Übersicht erlauben. Bei jedem Öffnen der Infoansicht lädt sie die aktuellen Daten ohne Cookies nach. Fällt der Abruf aus, bleibt die mitgelieferte Historie lesbar. Keine privaten Zugangsdaten einbetten.
-5. Ohne CORS die freigegebene Datei beim Release im selben Format aktualisieren und die Übersicht neu ausliefern. Auch bei einer direkten Quelle den Offline-Stand regelmäßig erneuern.
+4. Bei einer öffentlichen Quelle den folgenden Abschnitt beachten.
 
 ## Datenformat
 
@@ -43,11 +42,15 @@ führen auf andere Domains. Die einzelnen Apps verwalten ihre Daten selbst.
 
 Der Dienst liefert die vollständige Historie mit stabiler Kennung, eindeutigen Versionsnamen und echten Kalendertagen. Die Liste beginnt mit der neuesten Veröffentlichung, auch am selben Tag. Fehlende frühere Versionen oder Änderungen der Reihenfolge führen zum Rückfall auf die mitgelieferte Fassung.
 
-Bei älteren Projekten stammen die Einträge aus freigegebenen Versionsnotizen, veröffentlichten Paketen und Bereitstellungsdaten. Ohne belegte Nummer oder Veröffentlichungstag ist das entsprechende Feld dort ausnahmsweise `null`. Der Haushaltsverlauf folgt der korrigierten historischen Zählung. Teststände erscheinen nur, wenn sie tatsächlich auf der öffentlichen Adresse liefen.
+## Versionsanzeige und Abgleich
 
-Für Merkwerk bei jeder Freigabe die öffentliche `releases.json` der App unverändert nach [releases/merkwerk.json](releases/merkwerk.json) übernehmen. Die Übersicht verwendet diesen Stand auch offline.
+Die [eigene Historie](releases.json) und die Dateien in [releases](releases/) bestimmen die Anzeige. Drei schnelle Klicks oder Berührungen auf der kleinen Nummer öffnen die Historie. Per Tastatur genügt Enter oder die Leertaste. Die Infotaste bleibt ein zusätzlicher Einstieg. Escape und Schließen führen zurück. Datum und Nummer stehen bereits im HTML.
 
-Bei privaten Projekten nur die ausdrücklich freigegebenen Angaben aufnehmen. Wie bei Schnipsel den Artikel mit `data-private` und den Link mit dem sichtbaren Hinweis „Privat“ kennzeichnen. Die Übersicht übernimmt den Hinweis auch beim Anpinnen. Die lokale JSON-Datei enthält dann eine leere Liste `releases`. Der Offline-Generator weist Versionseinträge und `data-feed` bei solchen Karten zurück. Die Zugriffskontrolle liegt beim Zielprojekt.
+- `node tools/sync.mjs` gleicht die öffentlichen Dateien von Bildwerk, Intervalltimer, Klarzeigen und Merkwerk anonym ab. Der [Workflow](.github/workflows/app-versions.yml) ist für Minute 17 und 47 jeder Stunde vorgesehen und lässt sich manuell starten. Er aktualisiert nur veröffentlichte Versionsdaten und die daraus erzeugten Dateien auf `main`. Die Karten laden diese JSON-Dateien beim Aufruf, bei der Rückkehr zur Seite und beim Öffnen der Details über GitHub nach. Damit bleibt die Auslieferung der Seite über `gh-pages` von der Datenpflege getrennt.
+- Bei jeder Freigabe den Abgleich direkt ausführen. Für eine neue öffentliche Site die ID in `tools/sync.mjs` ergänzen und im Artikel den gleichen Feedpfad wie bei den übrigen öffentlichen Karten verwenden. Das Werkzeug akzeptiert nur die jeweilige Projektkennung, echte Kalendertage, dreiteilige Nummern und nicht leere Änderungslisten. Ein ungültiger, unvollständiger oder älterer Stand ersetzt keine gültige Historie. Die letzte geprüfte Fassung bleibt auch offline lesbar, soweit der Browser die Speicherung erlaubt.
+- Bei Haushalt zählt ausschließlich die verlinkte Produktion. Die Ausgaben 124 und 125 vom selben Tag stehen unter 0.55.0, ihre ursprünglichen Kennungen bleiben im Verlauf erhalten. Bis die Produktion die neue Datei anbietet, die freigegebenen Änderungen bei einer Produktivfreigabe in `releases/haushalt.json` voranstellen. Testfreigaben bleiben außerhalb des Verzeichnisses.
+- Für Schnipsel nach der erfolgreichen privaten Veröffentlichung `node tools/sync.mjs --schnipsel <Pfad-zur-lokalen-releases.json>` ausführen und die erzeugten Dateien prüfen und übertragen. Nur die beiden freigegebenen Felder für Version und Datum stehen als `current` im öffentlichen Datensatz. Die Liste bleibt leer. Die Karte trägt `data-private` und die Markierung „Privat“. Weder die Übersicht noch der Workflow fragen den privaten Host ab.
+- Die frühere Kennung v1 des Timers ist als 1.0.0 eingeordnet. Klarzeigens Offline-Korrektur vom 16.12.2026 erhielt nachträglich die Nummer 1.5.1. Die früheren lokalen Bildwerk-Ausgaben sind anhand ihrer Entwicklungsstände datiert.
 
 ## Prüfung und Auslieferung
 

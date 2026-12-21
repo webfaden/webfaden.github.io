@@ -3,7 +3,14 @@
   "id": "klarzeigen",
   "releases": [
     {
-      "version": null,
+      "version": "1.6.0",
+      "date": "2026-12-21",
+      "changes": [
+        "Die Version steht unter dem App-Namen. Dreimaliges Antippen oder Klicken öffnet die Versionshistorie mit Datum und Änderungen."
+      ]
+    },
+    {
+      "version": "1.5.1",
       "date": "2026-12-16",
       "changes": [
         "Eine eigene Seite prüft und aktualisiert den Offline-Start. Gespeicherte Karten bleiben dabei erhalten."

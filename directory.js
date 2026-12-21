@@ -1,3 +1,5 @@
+import {validate,checkUpdate,older} from './release-data.js';
+
 const cards = [...document.querySelectorAll('article')];
 const pins = document.querySelector('#pins');
 const notice = document.querySelector('#notice');
@@ -83,33 +85,7 @@ filter();
 const dialog = document.querySelector('#details');
 const historyList = document.querySelector('#history');
 const status = document.querySelector('#history-state');
-const format = new Intl.DateTimeFormat('de-DE', {dateStyle:'medium',timeZone:'UTC'});
-let activeRequest;
-
-async function getHistory(url, id, signal, legacy = false) {
-  const response = await fetch(url, {
-    signal, cache:'no-store', credentials:'omit', referrerPolicy:'no-referrer'
-  });
-  if (!response.ok) throw Error('HTTP ' + response.status);
-  const data = await response.json();
-  if (data.schema !== 1 || data.id !== id || !Array.isArray(data.releases) || !data.releases.length) {
-    throw Error('Ungültige Historie');
-  }
-  const seen = new Set();
-  let previous = '9999-12-31';
-  for (const {version,date,changes} of data.releases) {
-    if (!(legacy && version === null) && !(typeof version === 'string' && version.trim())) throw Error('Version fehlt');
-    if (version && seen.has(version)) throw Error('Doppelte Version');
-    if (version) seen.add(version);
-    if (!(legacy && date === null)) {
-      if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || new Date(date).toISOString().slice(0,10) !== date || date > previous) throw Error('Ungültiges Datum');
-      previous = date;
-    }
-    if (!Array.isArray(changes) || !changes.length || !changes.every(line => typeof line === 'string' && line.trim())) throw Error('Änderungen fehlen');
-  }
-  return data.releases;
-}
-
+const format = new Intl.DateTimeFormat('de-DE', {year:'numeric', month:'2-digit', day:'2-digit',timeZone:'UTC'});
 function item(tag,text) {
   const node = document.createElement(tag);
   node.textContent = text;
@@ -120,61 +96,154 @@ function showHistory(releases) {
   historyList.replaceChildren(...releases.map(({version,date,changes}) => {
     const row = document.createElement('li');
     const heading = document.createElement('div');
-    heading.append(item('strong',version ? 'Version ' + version : 'Ohne Versionsnummer'));
-    if (date) {
-      const time = item('time',format.format(new Date(date)));
-      time.dateTime = date;
-      heading.append(time);
-    } else heading.append(item('small','Datum unbekannt'));
-    row.append(heading,...changes.map(line => item('p',line)));
+    heading.append(item('strong','Version ' + version));
+    const time = item('time',format.format(new Date(date)));
+    time.dateTime = date;
+    heading.append(time);
+    const list = document.createElement('ul');
+    list.append(...changes.map(line => item('li',line)));
+    row.append(heading,list);
     return row;
   }));
 }
 
-async function showDetails(card) {
-  const id = card.id;
-  const controller = new AbortController();
-  activeRequest?.abort();
-  activeRequest = controller;
-  const {signal} = controller;
-  dialog.dataset.id = id;
-  dialog.querySelector('h2').textContent = title(card);
-  dialog.querySelector('#description').textContent = card.querySelector('.about').textContent;
-  dialog.querySelector('a').href = link(card).href;
-  const isPrivate = card.hasAttribute('data-private');
-  status.textContent = isPrivate ? 'Der Versionsverlauf ist privat.' : 'Versionen werden geladen…';
-  historyList.replaceChildren();
-  dialog.showModal();
-  dialog.scrollTop = 0;
-  if (isPrivate) return;
-  let saved;
-  try {
-    saved = await getHistory('./releases/' + id + '.json',id,signal,true);
-    if (signal.aborted) return;
-    showHistory(saved);
+function bindVersion(button, open) {
+  let taps = 0, last = 0;
+  button.addEventListener('blur', () => { taps = 0; });
+  button.addEventListener('click', event => {
+    const now = performance.now();
+    taps = now - last > 650 ? 1 : taps + 1;
+    last = now;
+    if (event.detail && taps < 3) return;
+    taps = 0;
+    button.focus({preventScroll:true});
+    open();
+  });
+}
+
+const histories = new Map();
+const requests = new Map();
+const home = document.querySelector('.brand');
+const idOf = card => card === home ? 'webfaden' : card.id;
+const pathOf = card => card === home ? 'releases.json' : 'releases/' + card.id + '.json';
+
+async function readHistory(url,id) {
+  const response = await fetch(url, {
+    signal: AbortSignal.timeout(5000), cache:'no-store', credentials:'omit', referrerPolicy:'no-referrer'
+  });
+  if (!response.ok) throw Error('HTTP ' + response.status);
+  const data = await response.json();
+  validate(data,id);
+  return data;
+}
+
+function displayStamp(card,version,date) {
+  const button = card.querySelector('.version');
+  button.textContent = version;
+  button.setAttribute('aria-label','Versionshistorie von ' + (card === home ? 'webfaden' : title(card)) + ', ' + version);
+  const time = card.querySelector('.release time');
+  if (time) {
+    time.dateTime = date;
+    time.textContent = format.format(new Date(date));
+  }
+}
+
+function display(card,data) {
+  histories.set(card,data);
+  const {version,date} = data.releases[0];
+  displayStamp(card,version,date);
+  if (dialog.open && dialog.dataset.id === idOf(card)) {
+    showHistory(data.releases);
     status.textContent = '';
-  } catch {
-    if (signal.aborted) return;
-    status.textContent = 'Die Versionshistorie ist gerade nicht verfügbar.';
+  }
+}
+
+function canDisplay(card,entry) {
+  const current = card.querySelector('.version').textContent;
+  const date = card.querySelector('time')?.dateTime;
+  return card === home ? entry.version === current :
+    (entry.version === current ? entry.date === date : older(current,entry.version) && entry.date >= date);
+}
+
+async function refresh(card) {
+  const id = idOf(card);
+  const visible = () => dialog.open && dialog.dataset.id === id;
+  if (!histories.has(card)) {
+    let saved;
+    try {
+      const current = await readHistory('./' + pathOf(card),id);
+      if (canDisplay(card,current.releases[0])) saved = current;
+    } catch { /* The HTML still contains the last release number. */ }
+    if (card !== home) {
+      try {
+        const previous = JSON.parse(localStorage.getItem('webfaden.history.' + id));
+        validate(previous,id);
+        if (saved) checkUpdate(previous.releases,saved.releases);
+        if (canDisplay(card,previous.releases[0])) saved = previous;
+      } catch { /* No compatible local snapshot. */ }
+    }
+    if (saved) display(card,saved);
+    else if (visible()) status.textContent = 'Die Versionshistorie ist gerade nicht verfügbar.';
   }
   if (!card.dataset.feed) return;
   try {
-    const fresh = await getHistory(card.dataset.feed,id,AbortSignal.any([signal,AbortSignal.timeout(5000)]));
-    if (signal.aborted) return;
-    if (saved) {
-      const known = saved.filter(r => r.version && r.date);
-      const versions = new Set(known.map(r => r.version));
-      const retained = fresh.filter(r => versions.has(r.version));
-      if (fresh[0].date < saved[0].date || known.some((r,i) =>
-        retained[i]?.version !== r.version || retained[i]?.date !== r.date
-      )) throw Error('Veraltete Daten');
-    }
-    showHistory(fresh);
-    status.textContent = '';
+    const fresh = await readHistory(card.dataset.feed,id);
+    if (!canDisplay(card,fresh.releases[0])) throw Error('Veraltete Versionsdaten');
+    const saved = histories.get(card);
+    if (saved) checkUpdate(fresh.releases,saved.releases);
+    display(card,fresh);
+    try { localStorage.setItem('webfaden.history.' + id, JSON.stringify(fresh)); } catch {}
   } catch {
-    if (saved && !signal.aborted) status.textContent = 'Gespeicherter Stand. Der aktuelle Abruf ist fehlgeschlagen.';
+    if (visible() && histories.has(card)) status.textContent = 'Gespeicherter Stand. Der aktuelle Abruf ist fehlgeschlagen.';
   }
 }
-dialog.addEventListener('close', () => {
-  if (!dialog.open) activeRequest?.abort();
+
+// A private Site is never contacted. This URL is public and contains no change log.
+async function updatePrivateStamp(card) {
+  function apply(data) {
+    const {version,date} = data.current;
+    validate({id:data.id,schema:data.schema,releases:[{version,date,changes:['Privat']}]},card.id);
+    if (!canDisplay(card,data.current)) return;
+    displayStamp(card,version,date);
+    try { localStorage.setItem(key,JSON.stringify({id:card.id,schema:1,current:{version,date}})); } catch {}
+  }
+  const key = 'webfaden.stamp.' + card.id;
+  try { apply(JSON.parse(localStorage.getItem(key))); } catch {}
+  try {
+    const response = await fetch('https://raw.githubusercontent.com/webfaden/webfaden.github.io/main/' + pathOf(card),
+      {credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(5000)});
+    if (response.ok) apply(await response.json());
+  } catch { /* The HTML or the last saved stamp remains visible. */ }
+}
+
+function update(card) {
+  if (requests.has(card)) return;
+  const task = card.hasAttribute('data-private') ? updatePrivateStamp(card) : refresh(card);
+  requests.set(card, task.finally(() => requests.delete(card)));
+}
+
+function showDetails(card) {
+  const own = card === home;
+  dialog.dataset.id = idOf(card);
+  dialog.querySelector('h2').textContent = own ? 'webfaden' : title(card);
+  dialog.querySelector('#description').textContent = own ? '' : card.querySelector('.about').textContent;
+  const launch = dialog.querySelector('a');
+  launch.hidden = own;
+  if (!own) launch.href = link(card).href;
+  const isPrivate = card.hasAttribute('data-private');
+  const current = histories.get(card);
+  status.textContent = isPrivate ? 'Der Versionsverlauf ist privat.' : current ? '' : 'Versionen werden geladen…';
+  showHistory(current?.releases || []);
+  dialog.showModal();
+  dialog.scrollTop = 0;
+  update(card);
+}
+
+for (const card of [home,...cards]) {
+  bindVersion(card.querySelector('.version'), () => showDetails(card));
+  update(card);
+}
+window.addEventListener('online', () => cards.forEach(update));
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) cards.forEach(update);
 });

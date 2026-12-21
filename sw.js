@@ -1,17 +1,20 @@
 // Only the project overview belongs in this cache. Other Pages projects may
 // share this origin, so leave unlisted URLs and unrelated caches alone.
 const prefix = 'webfaden-overview-';
-const cacheName = prefix + '315e1d35c651e9d2';
+const cacheName = prefix + 'f282272b2fb0fe91';
 const checksums = {
-  "/releases/haushalt.json": "c89a6d154012fe0f4ddf8c690a99c935ca5e994a58beb94ba6fa53ee50f5f6ea",
-  "/releases/bildwerk.json": "15848020d69fde5893a6650ad6490fd1813eca6e464fea9aa28b86bf73932da2",
-  "/releases/intervalltimer.json": "cb5c174b39b73083f43c48f77bf3154ee354150aef6010fd48f40f9590168359",
-  "/releases/klarzeigen.json": "daf5ce355dbea505f4a2a6be1d05e0d1c0b413904f128316c9ae9d3d979982b1",
-  "/releases/merkwerk.json": "949d45752abc4b3f07c0514a044c92563ca4d34400dc4b603388b155f9f84b7e",
-  "/releases/schnipsel.json": "e3f81d3b3f5ba4eecf3061848f1cdc68393e71d712671db3e9eb826bb03bdb64"
+  "/releases.json": "e4c2ebe5df82740e55cfa462dc911a96033302a4c49e50c70f51fc95f4962999",
+  "/releases/haushalt.json": "906b2b6828254509a9946f69bd4957e2584686483f196b124dd199f15cd69b6c",
+  "/releases/bildwerk.json": "caf19fa80192924f5310b3b5bb0565d12910a226e7a6178a11165fa8d761f2a0",
+  "/releases/intervalltimer.json": "8e031041e2176fceeb1e908c4f5023451d3f222465b059a21adff6af50fca1bf",
+  "/releases/klarzeigen.json": "ba17d14b4befef030a0b79a979a491e4c503fdb23821bc86e65066eeb2da6ac0",
+  "/releases/merkwerk.json": "036cba549e24c268b5c0d0921d21745ea5fc1dc032aa206525aafe4c37890418",
+  "/releases/schnipsel.json": "59fe2671e22021d1749caeda1578908598579351eef238628dd76a80c05ce145"
 };
 const files = [
   "/",
+  "/release-data.js",
+  "/releases.json",
   "/manifest.webmanifest",
   "/icons/apple-touch-icon.png",
   "/faden.svg",

@@ -3,6 +3,109 @@
   "id": "intervalltimer",
   "releases": [
     {
+      "version": "2.7.0",
+      "date": "2026-12-21",
+      "changes": [
+        "Die Version steht unter dem App-Namen. Dreimaliges Antippen oder Klicken öffnet die Versionshistorie mit Datum und Änderungen."
+      ]
+    },
+    {
+      "version": "2.6.0",
+      "date": "2026-12-21",
+      "changes": [
+        "Für jeden Schritt kannst du den Endton und den Ton vor Ende einzeln anhören, ändern oder ausschalten. Mit „Standard“ übernimmt der Schritt den jeweiligen Ton aus den Einstellungen."
+      ]
+    },
+    {
+      "version": "2.5.3",
+      "date": "2026-12-20",
+      "changes": [
+        "Beim Neuladen übernimmt die App vollständig heruntergeladene Updates. Andere Tabs können geöffnet bleiben. Ohne Verbindung bleibt die letzte verfügbare Version nutzbar."
+      ]
+    },
+    {
+      "version": "2.5.2",
+      "date": "2026-12-20",
+      "changes": [
+        "Tippe auf den Zeitkreis einer Karte, um den Countdown oder die Stoppuhr zu starten, zu pausieren oder fortzusetzen. Über den Titel öffnest du das Vollbild.",
+        "In den Experimenten hörst du jetzt dieselben 38 Klänge wie in der App."
+      ]
+    },
+    {
+      "version": "2.5.1",
+      "date": "2026-12-20",
+      "changes": [
+        "Bei einem neuen Timer findest du die Vorlagen unten unter „Templates“. Nach deiner ersten Änderung verschwindet der Button.",
+        "Der Papierkorb neben „Starten“ fragt vor dem Löschen nach. In den Timer-Einstellungen teilen sich „Kopie erstellen“ und „Archivieren“ eine Zeile."
+      ]
+    },
+    {
+      "version": "2.5.0",
+      "date": "2026-12-20",
+      "changes": [
+        "Favoriten stehen oben. Du kannst Timer im Editor kopieren oder löschen. Ein Balken zeigt, wie lange du das Löschen rückgängig machen kannst.",
+        "Unter Neuer Timer findest du Vorschläge für Training und Erholung, darunter zehn Atemtechniken mit Anleitung. Jeder Timer kann eine eigene Notiz und eine dezente Oberfläche erhalten.",
+        "Ein Doppeltipp oder Esc minimiert die Vollansicht. Der Countdown übernimmt die Farbe des aktuellen Schritts.",
+        "Für beide Signale stehen 38 Klänge zur Wahl."
+      ]
+    },
+    {
+      "version": "2.4.0",
+      "date": "2026-12-20",
+      "changes": [
+        "Neue Timer stehen oben. Deine eigene Reihenfolge bleibt beim Starten und Bearbeiten erhalten. Die separate Sammlung und die Schnellstartauswahl entfallen.",
+        "Der äußere Ring zeigt die verbleibenden Schritte der Runde in ihren Farben. In den Einstellungen kannst du die Drehrichtung des Countdowns ändern.",
+        "Beim Wechsel ins Vollbild und zurück behalten die anderen Timerkarten ihre Größe und Position."
+      ]
+    },
+    {
+      "version": "2.3.0",
+      "date": "2026-12-20",
+      "changes": [
+        "Ein Tipp auf Starten lässt den Timer auf seiner Karte laufen. Halte die Karte gedrückt, um sie zu verschieben oder auf den Papierkorb zu ziehen. Gleichnamige Timer werden nummeriert.",
+        "Jeder Timer kann eine eigene Farbe haben. Neben dem Countdown stehen eine Stoppuhr mit Rundenzeiten und eine Uhr mit der aktuellen Ortszeit zur Auswahl.",
+        "Im Vollbild kannst du zwischen Liste, benachbarten Schritten und einer Ansicht nur mit Schritt und Timer wechseln. Der Zeitstrahl zeigt die Schrittnamen beim Darüberfahren.",
+        "Karte und Vollbild zeigen dieselbe Zeitvorschau. Übergänge und das Aufklappen der Schritte sind animiert."
+      ]
+    },
+    {
+      "version": "2.2.0",
+      "date": "2026-12-19",
+      "changes": [
+        "Jeder Timer hat eine eigene Karte. Tippe auf die Fläche für die Vorschau oder direkt auf Starten. Beim Wechsel pausiert der bisherige Timer. In den Einstellungen kannst du parallele Timer erlauben.",
+        "Zurücksetzen hält den Timer im Vollbild bereit. Ein Schieberegler sperrt die Bedienung. Der Bildschirm kann auch während einer Pause wach bleiben.",
+        "Sieben Farbkonzepte inklusive OLED-Schwarz gelten für die gesamte App. Im Training bleiben der Ring und die Ablaufliste.",
+        "Gruppenschritte können bei der letzten Wiederholung entfallen. Ein Baustein an erster Stelle übernimmt seine Vorbereitung in den Vorlauf. Beim Wechsel zu den Einstellungen bleibt die Bearbeitung erhalten."
+      ]
+    },
+    {
+      "version": "2.1.0",
+      "date": "2026-12-19",
+      "changes": [
+        "Schritte lassen sich direkt in aufgeklappten Gruppen bearbeiten und verschieben. Auch in der Bibliothek stehen Unterschritte untereinander.",
+        "Gruppen und Bausteine können sich bis zu 999 Mal wiederholen.",
+        "Die Signaltöne sind als Standardeinstellung gekennzeichnet. Der Ton vor Ende entfällt, wenn der Schritt genauso lang oder kürzer ist als die eingestellte Vorabzeit."
+      ]
+    },
+    {
+      "version": "2.0.1",
+      "date": "2026-12-19",
+      "changes": [
+        "Die App lässt sich auf der öffentlichen Site wieder für den Offline-Betrieb speichern und aktualisieren."
+      ]
+    },
+    {
+      "version": "2.0.0",
+      "date": "2026-12-19",
+      "changes": [
+        "Du kannst beim Öffnen direkt mit deinem bevorzugten Timer starten.",
+        "Schritte und wiederholbare Gruppen lassen sich verschieben und als Bausteine speichern.",
+        "Abläufe werden automatisch gespeichert. Du kannst Versionen vergleichen und deine Trainingszeiten ansehen.",
+        "Nach dem Countdown läuft die Zeit weiter. In der Pause kannst du zwischen Schritten springen.",
+        "Unter Experimente kannst du Farben, Ablaufansichten und 55 Hörproben mit getrennten Beispieldaten ausprobieren."
+      ]
+    },
+    {
       "version": "1.4.0",
       "date": "2026-11-30",
       "changes": [
@@ -31,7 +134,7 @@
       ]
     },
     {
-      "version": null,
+      "version": "1.0.0",
       "date": "2026-11-30",
       "changes": [
         "Erste Ausgabe mit eigenen Intervallen, Favoriten, Verlauf und Datensicherung."

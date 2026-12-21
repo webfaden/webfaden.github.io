@@ -1,10 +1,11 @@
+import './cards.mjs';
 import { readFile,writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 
 const root = new URL('../',import.meta.url);
 const read = path => readFile(new URL(path,root));
 const html = (await read('index.html')).toString();
-const files = new Set(['/']);
+const files = new Set(['/','/release-data.js','/releases.json']);
 for (const [,path] of html.matchAll(/(?:src|href)="([^"#:/]+(?:\/[^"#:]*)?)"/g)) files.add('/'+path);
 for (const [,id,attributes] of html.matchAll(/<article id="([a-z0-9-]+)"([^>]*)>/g)) {
   const name = 'releases/' + id + '.json';

@@ -143,3 +143,21 @@ time { font-size:.85rem; color:var(--muted); font-variant-numeric:tabular-nums }
   .copy { grid-row:1 }
   .actions { grid-row:3 }
 }
+
+/* Die Trefferfläche liegt über dem flächigen Kartenlink. */
+.release { display:flex; flex-wrap:wrap; align-items:center; gap:0 10px; margin-top:3px; width:fit-content }
+.release time, .version {
+  font:500 .8125rem/1.35 "Helvetica Neue",Arial,sans-serif;
+  color:var(--tone,var(--muted)); letter-spacing:0; font-variant-numeric:tabular-nums;
+}
+.version, .version:hover {
+  position:relative; z-index:1; min-height:26px; min-width:0; padding:0 5px;
+  margin-inline:-5px; background:none; box-shadow:none; border:none; border-radius:0;
+  cursor:default; user-select:none; -webkit-tap-highlight-color:transparent;
+}
+.release time::before { content:"·"; margin-right:10px }
+#history > li ul { margin:0; padding-inline-start:1.15em; color:var(--muted); line-height:1.5 }
+#history > li li { border:0; padding:2px 0 }
+@media (min-width:351px) and (max-width:450px) {
+  .copy .release { max-width:60% }
+}
