@@ -3,29 +3,36 @@
   "id": "intervalltimer",
   "releases": [
     {
+      "version": "2.7.1",
+      "date": "2026-12",
+      "changes": [
+        "Die Versionshistorie fasst alle Änderungen eines Monats unter einer gemeinsamen Überschrift zusammen."
+      ]
+    },
+    {
       "version": "2.7.0",
-      "date": "2026-12-21",
+      "date": "2026-12",
       "changes": [
         "Die Version steht unter dem App-Namen. Dreimaliges Antippen oder Klicken öffnet die Versionshistorie mit Datum und Änderungen."
       ]
     },
     {
       "version": "2.6.0",
-      "date": "2026-12-21",
+      "date": "2026-12",
       "changes": [
         "Für jeden Schritt kannst du den Endton und den Ton vor Ende einzeln anhören, ändern oder ausschalten. Mit „Standard“ übernimmt der Schritt den jeweiligen Ton aus den Einstellungen."
       ]
     },
     {
       "version": "2.5.3",
-      "date": "2026-12-20",
+      "date": "2026-12",
       "changes": [
         "Beim Neuladen übernimmt die App vollständig heruntergeladene Updates. Andere Tabs können geöffnet bleiben. Ohne Verbindung bleibt die letzte verfügbare Version nutzbar."
       ]
     },
     {
       "version": "2.5.2",
-      "date": "2026-12-20",
+      "date": "2026-12",
       "changes": [
         "Tippe auf den Zeitkreis einer Karte, um den Countdown oder die Stoppuhr zu starten, zu pausieren oder fortzusetzen. Über den Titel öffnest du das Vollbild.",
         "In den Experimenten hörst du jetzt dieselben 38 Klänge wie in der App."
@@ -33,7 +40,7 @@
     },
     {
       "version": "2.5.1",
-      "date": "2026-12-20",
+      "date": "2026-12",
       "changes": [
         "Bei einem neuen Timer findest du die Vorlagen unten unter „Templates“. Nach deiner ersten Änderung verschwindet der Button.",
         "Der Papierkorb neben „Starten“ fragt vor dem Löschen nach. In den Timer-Einstellungen teilen sich „Kopie erstellen“ und „Archivieren“ eine Zeile."
@@ -41,7 +48,7 @@
     },
     {
       "version": "2.5.0",
-      "date": "2026-12-20",
+      "date": "2026-12",
       "changes": [
         "Favoriten stehen oben. Du kannst Timer im Editor kopieren oder löschen. Ein Balken zeigt, wie lange du das Löschen rückgängig machen kannst.",
         "Unter Neuer Timer findest du Vorschläge für Training und Erholung, darunter zehn Atemtechniken mit Anleitung. Jeder Timer kann eine eigene Notiz und eine dezente Oberfläche erhalten.",
@@ -51,7 +58,7 @@
     },
     {
       "version": "2.4.0",
-      "date": "2026-12-20",
+      "date": "2026-12",
       "changes": [
         "Neue Timer stehen oben. Deine eigene Reihenfolge bleibt beim Starten und Bearbeiten erhalten. Die separate Sammlung und die Schnellstartauswahl entfallen.",
         "Der äußere Ring zeigt die verbleibenden Schritte der Runde in ihren Farben. In den Einstellungen kannst du die Drehrichtung des Countdowns ändern.",
@@ -60,7 +67,7 @@
     },
     {
       "version": "2.3.0",
-      "date": "2026-12-20",
+      "date": "2026-12",
       "changes": [
         "Ein Tipp auf Starten lässt den Timer auf seiner Karte laufen. Halte die Karte gedrückt, um sie zu verschieben oder auf den Papierkorb zu ziehen. Gleichnamige Timer werden nummeriert.",
         "Jeder Timer kann eine eigene Farbe haben. Neben dem Countdown stehen eine Stoppuhr mit Rundenzeiten und eine Uhr mit der aktuellen Ortszeit zur Auswahl.",
@@ -70,7 +77,7 @@
     },
     {
       "version": "2.2.0",
-      "date": "2026-12-19",
+      "date": "2026-12",
       "changes": [
         "Jeder Timer hat eine eigene Karte. Tippe auf die Fläche für die Vorschau oder direkt auf Starten. Beim Wechsel pausiert der bisherige Timer. In den Einstellungen kannst du parallele Timer erlauben.",
         "Zurücksetzen hält den Timer im Vollbild bereit. Ein Schieberegler sperrt die Bedienung. Der Bildschirm kann auch während einer Pause wach bleiben.",
@@ -80,7 +87,7 @@
     },
     {
       "version": "2.1.0",
-      "date": "2026-12-19",
+      "date": "2026-12",
       "changes": [
         "Schritte lassen sich direkt in aufgeklappten Gruppen bearbeiten und verschieben. Auch in der Bibliothek stehen Unterschritte untereinander.",
         "Gruppen und Bausteine können sich bis zu 999 Mal wiederholen.",
@@ -89,14 +96,14 @@
     },
     {
       "version": "2.0.1",
-      "date": "2026-12-19",
+      "date": "2026-12",
       "changes": [
         "Die App lässt sich auf der öffentlichen Site wieder für den Offline-Betrieb speichern und aktualisieren."
       ]
     },
     {
       "version": "2.0.0",
-      "date": "2026-12-19",
+      "date": "2026-12",
       "changes": [
         "Du kannst beim Öffnen direkt mit deinem bevorzugten Timer starten.",
         "Schritte und wiederholbare Gruppen lassen sich verschieben und als Bausteine speichern.",
@@ -107,35 +114,35 @@
     },
     {
       "version": "1.4.0",
-      "date": "2026-11-30",
+      "date": "2026-11",
       "changes": [
         "Die Timerkarte geht beim Start direkt in die Trainingsansicht über und kehrt danach zur Übersicht zurück."
       ]
     },
     {
       "version": "1.3.0",
-      "date": "2026-11-30",
+      "date": "2026-11",
       "changes": [
         "Die Einstellungen zeigen die Version und passende Hinweise zur Installation im jeweiligen Browser."
       ]
     },
     {
       "version": "1.2.0",
-      "date": "2026-11-30",
+      "date": "2026-11",
       "changes": [
         "Für einzelne Schritte lässt sich einstellen, wie weit vor dem Wechsel der Endton erklingt."
       ]
     },
     {
       "version": "1.1.0",
-      "date": "2026-11-30",
+      "date": "2026-11",
       "changes": [
         "Die Timeransicht zeigt die Zeit je nach Dauer in Sekunden oder Minuten. Browser-Tabs tragen den Namen der geöffneten Ansicht."
       ]
     },
     {
       "version": "1.0.0",
-      "date": "2026-11-30",
+      "date": "2026-11",
       "changes": [
         "Erste Ausgabe mit eigenen Intervallen, Favoriten, Verlauf und Datensicherung."
       ]

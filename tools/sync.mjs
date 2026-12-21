@@ -8,13 +8,16 @@ const root = new URL('../',import.meta.url);
 const html = await readFile(new URL('index.html',root),'utf8');
 const read = async url => JSON.parse(await readFile(url,'utf8'));
 const save = (url,data) => writeFile(url,JSON.stringify(data,null,2)+'\n');
-const feeds = ['bildwerk','intervalltimer','klarzeigen','merkwerk'];
+const feeds = {
+  bildwerk:'bildwerk', intervalltimer:'intervalltimer', klarzeigen:'klarzeigen', merkwerk:'merkwerk',
+  schnipsel:'65745e76-4184-48b3-a5ea-f68bfc6dcaa9'
+};
 const [mode,file,confirmed] = process.argv.slice(2);
-if (file && ['--schnipsel','--haushalt'].includes(mode)) {
+if (file && mode === '--haushalt') {
   const snapshot = new URL('releases/' + mode.slice(2) + '.json',root);
   await save(snapshot,publishedSnapshot(await read(snapshot),await read(file),confirmed));
 } else if (!mode) {
-  for (const id of feeds) {
+  for (const [id,sourceId] of Object.entries(feeds)) {
     const article = html.split('<article id="' + id + '"')[1]?.split('</article>')[0];
     const origin = article?.match(/<h2><a href="(https:\/\/[a-z0-9.-]+\.chatgpt\.site\/)"/)?.[1];
     if (!origin || article.includes('data-private')) throw Error('Keine öffentliche Quelle für ' + id);
@@ -25,7 +28,7 @@ if (file && ['--schnipsel','--haushalt'].includes(mode)) {
         credentials:'omit',redirect:'error',signal:AbortSignal.timeout(10000),cache:'no-store'
       });
       if (!response.ok || !response.headers.get('content-type')?.includes('application/json')) throw Error('Kein JSON');
-      const fresh = validate(await response.json(),id);
+      const fresh = validate(await response.json(),sourceId);
       checkUpdate(fresh,saved);
       const releases = fresh.map(({version,date,changes}) => ({version,date,changes}));
       await save(snapshot,{schema:1,id,releases});
@@ -35,5 +38,5 @@ if (file && ['--schnipsel','--haushalt'].includes(mode)) {
       process.exitCode = 1;
     }
   }
-} else throw Error('Aufruf: node tools/sync.mjs [--schnipsel <Datei> | --haushalt <Datei> <Produktionsnummer>]');
+} else throw Error('Aufruf: node tools/sync.mjs [--haushalt <Datei> <Produktionsnummer>]');
 await import('./offline.mjs');

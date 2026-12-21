@@ -22,16 +22,20 @@ const url = 'http://127.0.0.1:' + server.address().port;
 const browser = await chromium.launch({executablePath:process.env.BROWSER_EXECUTABLE || undefined});
 try {
   const context = await browser.newContext();
-  const privateRequests = [];
-  context.on('request', request => {
-    if (new URL(request.url()).hostname === 'schnipsel.zestyoasis64.chatgpt.site') privateRequests.push(request.url());
-  });
   await context.route('https://*.chatgpt.site/**',route=>route.fulfill({body:'Ziel'}));
   await context.route('https://raw.githubusercontent.com/**',route=>route.abort());
   const page = await context.newPage();
   page.setDefaultTimeout(5000);
   page.on('pageerror', e => console.error(e.message));
   await page.goto(url);
+  await page.evaluate(() => {
+    localStorage.setItem('webfaden.stamp.schnipsel','old');
+    localStorage.setItem('webfaden.history.haushalt','old');
+  });
+  await page.reload();
+  assert.ok(await page.evaluate(() => !localStorage.getItem('webfaden.stamp.schnipsel') &&
+    !localStorage.getItem('webfaden.history.haushalt')));
+  const snapshots = new Map();
   assert.equal(await page.locator('a[href*="github.com"]').count(), 0);
   assert.equal(await page.locator('article a[target="_blank"][rel~="noopener"][rel~="noreferrer"]').count(), 6);
   for (const [id,query] of [['merkwerk','Europa'],['schnipsel','Videobearbeitung']]) {
@@ -43,10 +47,12 @@ try {
   console.log('Projektlinks OK');
   for (const id of ['haushalt','bildwerk','klarzeigen','intervalltimer','merkwerk','schnipsel']) {
     const snapshot = JSON.parse(await readFile(new URL('../releases/' + id + '.json',import.meta.url)));
-    const {version,date} = snapshot.current || snapshot.releases[0];
+    snapshots.set(id,snapshot.releases);
+    const {version,date} = snapshot.releases[0];
     const row = page.locator('#' + id + ' .release');
     assert.equal(await row.locator('button').innerText(), version);
     assert.equal(await row.locator('time').getAttribute('datetime'), date);
+    assert.equal(await row.locator('time').innerText(), new Intl.DateTimeFormat('de-DE',{month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(date)));
   }
   const triple = async (target, version, touch=false) => {
     const button = target.locator(version);
@@ -68,13 +74,19 @@ try {
     await target.getByRole('dialog').waitFor();
     await target.keyboard.press('Escape');
   };
+  const own = JSON.parse(await readFile(new URL('../releases.json',import.meta.url)));
+  assert.equal(await page.locator('.brand .version').innerText(),own.releases[0].version);
   await triple(page, '.brand .version');
+  await page.locator('.brand .version').press('Enter');
+  await page.getByText('Version ' + own.releases[0].version,{exact:true}).waitFor();
+  assert.equal(await page.locator('#history h4').count(),new Set(own.releases.map(r=>r.date)).size);
+  await page.keyboard.press('Escape');
   await triple(page, '#bildwerk .version');
   assert.equal(context.pages().length,1);
   const byName = name => page.getByRole('button',{name,exact:true});
-  await page.locator('#schnipsel h2').getByText('Privat').waitFor();
+  assert.equal(await page.locator('#schnipsel .access, #schnipsel[data-private]').count(),0);
   await byName('Schnipsel anpinnen').click();
-  await page.locator('#pins').getByText('Privat').waitFor();
+  await page.locator('#pins').getByText('Schnipsel').waitFor();
   await byName('Schnipsel lösen').click();
   await byName('Bildwerk anpinnen').click();
   await byName('Klarzeigen anpinnen').click();
@@ -88,37 +100,28 @@ try {
   assert.deepEqual(await page.locator('article:visible').evaluateAll(cards=>cards.map(c=>c.id)),['intervalltimer']);
   await page.getByRole('searchbox').fill('');
   console.log('Pins und Suche OK');
-  for (const [name,version] of [['Bildwerk','0.3.2'],['Klarzeigen','1.5.0'],['Intervalltimer','1.4.0'],['Ein bisschen Haushalt','0.55.0-test.125'],['Merkwerk','1.1.1']]) {
-    const info = byName('Informationen zu ' + name);
+  const checkHistory = async (id,releases) => {
+    const info = page.locator('#' + id + ' .info');
     await info.click();
-    const modal = page.getByRole('dialog',{name});
-    await modal.getByText(version,{exact:false}).first().waitFor();
-    assert.ok(await modal.locator('time').count() >= 3);
+    const modal = page.getByRole('dialog');
+    await modal.locator('h5').first().waitFor();
+    assert.deepEqual(await modal.locator('h4 time').evaluateAll(nodes=>nodes.map(n=>n.dateTime)),
+      [...new Set(releases.map(r=>r.date))]);
+    assert.deepEqual(await modal.locator('h5').allTextContents(),releases.map(r=>'Version ' + r.version));
+    for (const date of new Set(releases.map(r=>r.date))) {
+      const group = modal.locator('#history > li').filter({has:page.locator('time[datetime="' + date + '"]')});
+      assert.deepEqual(await group.locator('ul li').allTextContents(), releases.filter(r=>r.date===date).flatMap(r=>r.changes));
+    }
     await page.keyboard.press('Escape');
     assert.ok(await info.evaluate(b=>b===document.activeElement));
-  }
-  const checkPrivate = async () => {
-    await byName('Informationen zu Schnipsel').click();
-    const modal = page.getByRole('dialog',{name:'Schnipsel'});
-    await modal.getByText('Der Versionsverlauf ist privat.').waitFor();
-    assert.equal(await modal.getByRole('listitem').count(),0);
-    assert.equal(await modal.getByRole('link').getAttribute('href'),'https://schnipsel.zestyoasis64.chatgpt.site/');
-    assert.deepEqual(privateRequests,[]);
-    await byName('Schließen').click();
   };
-  await checkPrivate();
+  for (const entry of snapshots) await checkHistory(...entry);
   console.log('Projektinformationen und Fokus OK');
   await page.evaluate(()=>navigator.serviceWorker.ready.then(()=>true));
   await page.reload();
   await page.context().setOffline(true);
   await page.reload();
-  await byName('Informationen zu Intervalltimer').click();
-  await page.getByText('Version 1.4.0',{exact:true}).waitFor();
-  await byName('Schließen').click();
-  await byName('Informationen zu Merkwerk').click();
-  await page.getByText('Version 1.1.1',{exact:true}).waitFor();
-  await byName('Schließen').click();
-  await checkPrivate();
+  for (const entry of snapshots) await checkHistory(...entry);
   assert.ok(await page.locator('#merkwerk img, #schnipsel img').evaluateAll(images =>
     images.length === 2 && images.every(image => image.complete && image.naturalWidth > 0)));
   await page.context().setOffline(false);
@@ -160,7 +163,7 @@ try {
   const openHistory = async () => {
     await byName('Informationen zu Bildwerk').click();
     await page.waitForFunction(()=>document.querySelector('#history-state').textContent.startsWith('Gespeicherter'));
-    await page.getByText('Version 0.3.2',{exact:true}).waitFor();
+    await page.getByText('Version ' + stored.releases[0].version,{exact:true}).waitFor();
     await byName('Schließen').click();
   };
   await openHistory();
@@ -197,9 +200,25 @@ try {
   await byName('Informationen zu Bildwerk').click();
   await page.getByText('Neue Ausgabe').waitFor();
   assert.equal(await page.locator('#bildwerk .version').innerText(),nextVersion);
-  await context.setOffline(false);
+  await page.keyboard.press('Escape');
+  await page.getByRole('searchbox').fill('Video');
+  const idle = await context.newPage();
+  await idle.goto(url);
+  await idle.locator('#pins a').first().waitFor();
+  await page.bringToFront();
+  const idleReload = idle.waitForEvent('load',{timeout:15000});
   upgrade='ready';
-  assert.equal(await installUpdate(),'installed');
+  await context.setOffline(false);
+  await idleReload;
+  assert.equal(await idle.locator('#pins a').count(),2);
+  await idle.close();
+  const activate = page.getByRole('button',{name:'Jetzt aktualisieren'});
+  await activate.waitFor();
+  assert.equal(await page.getByRole('searchbox').inputValue(),'Video');
+  await Promise.all([page.waitForEvent('load'),activate.click()]);
+  await page.locator('#pins a').first().waitFor();
+  assert.equal(await page.locator('#pins a').count(),2);
+  assert.equal(await page.locator('#update-ready').isVisible(),false);
   const repair = await context.newPage();
   repair.setDefaultTimeout(7500);
   await repair.goto(url + '/aktualisieren/');

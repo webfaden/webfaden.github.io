@@ -16,7 +16,7 @@ Die Übersicht MUST Projektinformationen mit belegten Veröffentlichungen anzeig
 
 #### Scenario: Informationen aufrufen
 - **WHEN** eine Person die Info-Schaltfläche verwendet
-- **THEN** sieht sie Beschreibung, Versionen, Veröffentlichungsdaten und Änderungen innerhalb der Übersicht
+- **THEN** sieht sie Beschreibung, monatlich gruppierte Versionen und ihre Änderungen innerhalb der Übersicht
 
 #### Scenario: Aktualisierung nicht verfügbar
 - **WHEN** die entfernte Historie fehlt oder ungültig ist
@@ -24,7 +24,7 @@ Die Übersicht MUST Projektinformationen mit belegten Veröffentlichungen anzeig
 
 #### Scenario: Nummer am Titel
 - **WHEN** eine Person die Übersicht aufruft
-- **THEN** zeigt jede Karte die aktuelle dreiteilige Versionsnummer und das Veröffentlichungsdatum des verlinkten Stands
+- **THEN** zeigt jede Karte die aktuelle dreiteilige Versionsnummer und den Veröffentlichungsmonat des verlinkten Stands
 
 #### Scenario: Versionsnummer bedienen
 - **WHEN** die Nummer dreimal schnell angeklickt oder angetippt oder per Tastatur aktiviert wird
@@ -33,3 +33,18 @@ Die Übersicht MUST Projektinformationen mit belegten Veröffentlichungen anzeig
 #### Scenario: Privat markierte Anwendung
 - **WHEN** eine private App in der Übersicht steht
 - **THEN** erscheinen nur freigegebene Metadaten ohne Abruf der privaten Historie
+
+#### Scenario: Historie der Übersicht und der öffentlichen Projekte
+- **WHEN** eine Person die Version der Übersicht oder einer öffentlichen App aktiviert
+- **THEN** erscheinen die Versionen unter je einer Monatsüberschrift und enthalten auch in den Quelldaten keine Veröffentlichungstage
+
+### Requirement: Aktualisierung bei geöffneten Fenstern
+Die Übersicht MUST ein vollständiges Update bei geöffneten Fenstern übernehmen und laufende Eingaben erhalten.
+
+#### Scenario: Wechsel mit zwei offenen Fenstern
+- **WHEN** ein Update vollständig geprüft ist und in einem Fenster gesucht wird
+- **THEN** lädt das unbenutzte Fenster die neue Fassung und die aktive Suche bleibt mit einer Möglichkeit zum Aktualisieren erhalten
+
+#### Scenario: Fehlerhafte Auslieferung
+- **WHEN** eine Datei nicht zur neuen Fassung passt
+- **THEN** bleibt der vorige Stand auch offline mit Pins verfügbar und ein erneuter Versuch ist möglich

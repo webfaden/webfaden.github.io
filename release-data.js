@@ -1,4 +1,7 @@
 const versionPattern = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/;
+const formatter = new Intl.DateTimeFormat('de-DE',{year:'numeric', month:'long', timeZone:'UTC'});
+export const monthLabel = date => formatter.format(new Date(date));
+
 export const older = (a,b) => {
   const values = b.split('.').map(Number);
   for (const [i,n] of a.split('.').map(Number).entries()) {
@@ -15,12 +18,13 @@ export function validate(data, id) {
   for (const entry of data.releases) {
     const {version, date, changes} = entry;
     if (typeof version !== 'string' || !versionPattern.test(version)) throw Error('Ungültige Version');
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || new Date(date).toISOString().slice(0,10) !== date) {
-      throw Error('Ungültiges Datum');
+    if (typeof date !== 'string' || !/^\d{4}-(0[1-9]|1[0-2])$/.test(date)) {
+      throw Error('Ungültiger Monat');
     }
     if (previous && (date > previous.date || !older(version, previous.version))) throw Error('Reihenfolge');
-    if (!Array.isArray(changes) || !changes.length || !changes.every(line => typeof line === 'string' && line.trim())) {
-      throw Error('Änderungen fehlen');
+    if (!Array.isArray(changes) || !changes.length || !changes.every(line => typeof line === 'string' && line.trim() &&
+      !/\b(?:\d{4}-\d{2}-\d{2}|\d{1,2}\.\d{1,2}\.\d{4})\b/.test(line))) {
+      throw Error('Änderungen fehlen oder enthalten Tagesdaten');
     }
     previous = entry;
   }

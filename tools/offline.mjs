@@ -26,7 +26,7 @@ const checksums = {};
 for (const path of files) {
   const contents = await read(path==='/'?'index.html':path.slice(1));
   hash.update(path).update(contents);
-  if (path.endsWith('.json')) checksums[path] = createHash('sha256').update(contents).digest('hex');
+  checksums[path] = createHash('sha256').update(contents).digest('hex');
 }
 const version = hash.digest('hex').slice(0,16);
 const result = worker.replace(mask,"const cacheName = prefix + '" + version + "';\nconst checksums = " + JSON.stringify(checksums,null,2) + ";\nconst files = " + JSON.stringify([...files],null,2) + ";");

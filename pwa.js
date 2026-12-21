@@ -20,9 +20,33 @@
 
   if (!isSecureContext || !location.protocol.startsWith('http')) return;
   if ('serviceWorker' in navigator) {
+    const previous = navigator.serviceWorker.controller;
+    const update = document.querySelector('#update-ready');
+    let switched = false;
+    update.querySelector('button').addEventListener('click', () => location.reload());
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (!previous || switched || !navigator.serviceWorker.controller) return;
+      switched = true;
+      if (document.querySelector('dialog[open], input[type=search]:focus') ||
+          document.querySelector('input[type=search]').value || scrollY > 0 ||
+          document.activeElement !== document.body) {
+        update.hidden = false;
+      } else {
+        location.reload();
+      }
+    });
     navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
       .then(() => navigator.serviceWorker.ready)
-      .then(() => {
+      .then(registration => {
+        let lastCheck = Date.now();
+        function checkUpdate() {
+          if (!navigator.onLine || document.hidden || Date.now() - lastCheck < 60000) return;
+          lastCheck = Date.now();
+          registration.update().catch(() => { lastCheck = 0; });
+        }
+        document.addEventListener('visibilitychange', checkUpdate);
+        window.addEventListener('online', () => { lastCheck = 0; checkUpdate(); });
+        window.addEventListener('pageshow', event => { if (event.persisted) checkUpdate(); });
         state.textContent = 'Die Projektübersicht ist offline verfügbar. Die verlinkten Apps funktionieren unabhängig davon.';
       })
       .catch(() => {

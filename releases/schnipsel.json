@@ -1,9 +1,153 @@
 {
   "schema": 1,
   "id": "schnipsel",
-  "current": {
-    "version": "0.10.1",
-    "date": "2026-12-21"
-  },
-  "releases": []
+  "releases": [
+    {
+      "version": "0.11.2",
+      "date": "2026-12",
+      "changes": [
+        "Schnipsel startet nach der ersten vollständigen Einrichtung auch dann offline, wenn der Webserver die Startseite umleitet oder ergänzt."
+      ]
+    },
+    {
+      "version": "0.11.1",
+      "date": "2026-12",
+      "changes": [
+        "Die Versionshistorie fasst alle Änderungen eines Monats unter einer gemeinsamen Überschrift zusammen. Sie zeigt nur Monat und Jahr."
+      ]
+    },
+    {
+      "version": "0.11.0",
+      "date": "2026-12",
+      "changes": [
+        "Ein Doppelklick oder Doppeltipp auf den Videoclip öffnet die Animationen. Der Zauberstab und Umschalt+F10 bleiben verfügbar.",
+        "Beim Verkleinern bleibt die Bildmitte an ihrem Platz. Ziehe Start und Ziel in den beiden Vorschaubildern oder wähle eine Position. Du entscheidest, ob der Clip zurückkehrt oder am Ziel bleibt.",
+        "Für Eintritt und Austritt gibt es „Eigener Weg“. Du bestimmst Position und Größe vor und nach der Bewegung. Die Regler in der Montage steuern die Dauer."
+      ]
+    },
+    {
+      "version": "0.10.1",
+      "date": "2026-12",
+      "changes": [
+        "Unter Schnipsel steht nur noch die Versionsnummer in kleiner Schrift. Drei schnelle Klicks oder Berührungen öffnen den Verlauf mit Datum und Änderungen.",
+        "Der Verlauf beginnt immer mit der geladenen Version, auch wenn ein Update bereitsteht."
+      ]
+    },
+    {
+      "version": "0.10.0",
+      "date": "2026-12",
+      "changes": [
+        "Eintritt, Austritt und Verkleinern gehören jeweils zum ausgewählten Clip. Du kannst Richtung, Zeitpunkt und Dauer getrennt einstellen. Ein Video verändert keine andere Spur mehr.",
+        "Ein Rechtsklick auf den Clip oder der Zauberstab neben der Schere öffnet die Animationen. Jede eingerichtete Animation hat eine eigene Linie im Clip und einen Regler unter der Montage. Beim Ausschalten bleiben deine Werte erhalten.",
+        "Layoutvorlagen gelten für einen Clip. Für ein gemeinsames Layout gruppierst du die Videos vorher. Die Animationen bleiben auch in der Gruppe einzeln bearbeitbar.",
+        "Ältere Projekte behalten den Einflug und die Rückbewegung des oberen Clips. Die frühere automatische Verkleinerung der unteren Spur entfällt. Aktiviere sie direkt am gewünschten Clip."
+      ]
+    },
+    {
+      "version": "0.9.0",
+      "date": "2026-12",
+      "changes": [
+        "Mit „Cliptempo“ unter „Schnitt“ oder „Video“ stellst du die Geschwindigkeit eines einzelnen Abschnitts ein. Gekoppelter Ton folgt dem Bild. Gelöster Ton bleibt an seiner Position und behält sein Tempo.",
+        "Die Montage zeigt abweichendes Cliptempo, Größe und den Verlauf von Einblendungen, Einflügen und Größenänderungen direkt im Clip. Ziehe die Punkte auf der Linie oder nutze den Regler unter den Spuren. Der Schalter pausiert die Animation, ohne die Einstellung zu löschen.",
+        "Das Montagetempo gilt weiterhin für den gesamten Film. Vorschau, Bildzähler und Export berücksichtigen beide Einstellungen. Ältere Projekte bleiben lesbar."
+      ]
+    },
+    {
+      "version": "0.8.3",
+      "date": "2026-12",
+      "changes": [
+        "Beim Abspielen bleibt das letzte vollständige Bild sichtbar, bis alle sichtbaren Videospuren bereit sind. Das gilt auch für frei verschobene Clips auf V1 und für Bild im Bild. Echte Lücken bleiben sichtbar.",
+        "Schnipsel lädt die nächsten Schnitte und den Schleifenanfang vor. Beim Fortsetzen starten Bild und Ton gemeinsam, sobald die benötigten Bilder bereit sind."
+      ]
+    },
+    {
+      "version": "0.8.2",
+      "date": "2026-12",
+      "changes": [
+        "Du kannst den ersten Clip über die linke Grenze ziehen. Nach dem Verschieben oder Löschen beginnt die Montage beim ersten belegten Zeitpunkt. Frühere Tonspuren und Einblendungen bleiben erhalten.",
+        "Mit dem Stift oder F2 benennst du Clips um. Die Namen erscheinen in der Montage, beim Original und in der Projektdatei.",
+        "Ein Raster im pausierten Vorschaubild hilft beim Positionieren und Skalieren. Ziehe zum Verkleinern eine Ecke nach innen.",
+        "Neben der Zeit steht das aktuelle Bild mit der Gesamtzahl. Beim Wechsel per Pfeiltaste bleibt das letzte Bild sichtbar, bis das neue bereit ist.",
+        "Der Werkzeugwechsel behält die Scrollposition bei. Über den Originalen scrollt das Mausrad wieder durch die Seite."
+      ]
+    },
+    {
+      "version": "0.8.1",
+      "date": "2026-12",
+      "changes": [
+        "V1 lässt sich wie jede andere Videospur bearbeiten. Ziehe einen Clip frei nach links oder rechts oder gib unter „Position (s)“ seine Startzeit ein. Gekoppelter Ton folgt dem Bild.",
+        "Der Magnet rastet an den Anfängen und Enden aller Videospuren ein. Eine Linie und die hervorgehobene Kante zeigen die genaue Position. Über das Magnetsymbol kannst du das Einrasten ausschalten.",
+        "„Lücke schließen“ zieht den gewählten Clip und alle folgenden Clips derselben Spur nach links. Gruppen bleiben zusammen. Die Montage endet am letzten belegten Abschnitt.",
+        "Du kannst eine Videoeinblendung auf V1 legen und eine leere V1 löschen, solange eine weitere Videospur vorhanden ist."
+      ]
+    },
+    {
+      "version": "0.8.0",
+      "date": "2026-12",
+      "changes": [
+        "Auf zusätzlichen Videospuren verschiebst du auch Clips aus der Hauptfolge frei. Gekoppelter Ton folgt, gelöster Ton bleibt an seiner Position.",
+        "Ziehe die Spurnummer, um die Reihenfolge der Videoebenen zu ändern. Beim Ziehen bleibt der Griffpunkt unter dem Zeiger. Der Magnet in der Montage schaltet das Einrasten ein und aus.",
+        "Wähle mehrere Abschnitte über die Mehrfachauswahl oder mit Strg und Klick. Mit „Gruppieren“ bleiben sie beim Verschieben und Skalieren zusammen.",
+        "Unter „Schnitt“ und „Video“ stellst du Größe, Position und Einflug ein. Die Vorlagen teilen das Bild im Verhältnis 75/25 oder in ein Raster mit 50 oder 48 Prozent. Ein Bild kann als Hintergrund dienen.",
+        "„Ausschnitt“ unterscheidet Montage und Abschnitt. Nach „Übernehmen“ bleibt das Werkzeug geöffnet und zeigt das Ergebnis.",
+        "Tippe auf die Spurnummer zum Sperren, Ausblenden oder Stummschalten. Farben verbinden die Abschnitte mit ihren Originalen. Über die Wiedergabetaste im Original kannst du die Auswahl vorab prüfen."
+      ]
+    },
+    {
+      "version": "0.7.0",
+      "date": "2026-12",
+      "changes": [
+        "In jedem Original siehst du die verwendeten Abschnitte. Wähle einen davon, um in der Montage dorthin zu springen. Die Auswahl funktioniert auch umgekehrt.",
+        "Bestehende Bereiche sind zuerst geschützt. „Bearbeiten“ öffnet die Auswahl im Original. „Übernehmen“ aktualisiert die Montage, „Abbrechen“ verwirft den Entwurf.",
+        "„Neuer Abschnitt“ markiert einen weiteren Bereich. Ziehe zwischen den Griffen, um die ganze Auswahl zu verschieben. Die Originale bleiben nach dem Einfügen geöffnet.",
+        "Strg und Mausrad zoomen am Mauszeiger. Umschalt und Mausrad verschieben den sichtbaren Bereich nach links und rechts.",
+        "Über „+ Spur“ erstellst du Video- und Audiospuren. Verschiebe Abschnitte per Ziehen oder über die Spurauswahl im Werkzeug. Tippe auf die Spurnummer, um eine leere Zusatzspur zu löschen.",
+        "Die Schere sitzt jetzt oben in der Montage. Teilen, Löschen und Rückgängig aktualisieren die Markierungen im Original. Die zusätzliche Bedienzeile entfällt."
+      ]
+    },
+    {
+      "version": "0.6.1",
+      "date": "2026-12",
+      "changes": [
+        "Die geladene Version steht direkt unter „Schnipsel“, auch nach dem Neuladen und beim Offline-Start.",
+        "Klicke oder tippe dreimal auf die Versionsnummer, um den Versionsverlauf mit Datum und Änderungen zu öffnen.",
+        "Weitere Bildschirm- und Kameraaufnahmen landen im geöffneten Projekt unter „Originale“. Der Schnitt und der Bildausschnitt bleiben erhalten."
+      ]
+    },
+    {
+      "version": "0.6.0",
+      "date": "2026-12",
+      "changes": [
+        "Ziehe im Original direkt von A nach B, auch rückwärts. Am unteren Griff verschiebst du die ganze Auswahl.",
+        "Mit „Als Videospur“ legst du einen Ausschnitt am Abspielkopf über das Hauptvideo. Dessen Bild und Ton laufen weiter.",
+        "Verschiebe mehrere Videospuren unabhängig, kürze sie an den Rändern und ändere ihre Reihenfolge, Größe oder Deckkraft. Die Zusatzspuren sind stumm.",
+        "Entf und der Papierkorb löschen die markierte Spur. Mit „Ton → Lösen“ lassen sich Bild und Ton getrennt entfernen. Strg+Z macht den Schritt rückgängig.",
+        "Die Vorschau folgt der Videouhr und bereitet den nächsten Ausschnitt für Schnitt und Schleifenstart vor."
+      ]
+    },
+    {
+      "version": "0.5.0",
+      "date": "2026-12",
+      "changes": [
+        "Die einklappbare Ablage für Originale nimmt mehrere Videos auf. Wähle mit zwei Markern einen Bereich und füge ihn an oder ersetze den ausgewählten Clip.",
+        "Die Montage zeigt alle Clips und Tonspuren auf einer gemeinsamen Zeitleiste. Abspielkopf, Vorschau und Export folgen dieser Reihenfolge.",
+        "Verschiebe den Bildbereich im Original, sortiere Clips oder platziere das Video direkt im Vorschaubild.",
+        "Verbinde Clips per Überblendung oder blende über Schwarz. Die Dauer ist einstellbar.",
+        "Sprich Kommentare am Abspielkopf ein. Jede Aufnahme lässt sich auf einer eigenen Spur verschieben und separat in der Lautstärke regeln.",
+        "Projektdateien speichern die zusätzlichen Originale und Sprachspuren lokal. Projekte aus 0.3 und 0.4 lassen sich weiterhin öffnen."
+      ]
+    },
+    {
+      "version": "0.4.0",
+      "date": "2026-12",
+      "changes": [
+        "Schneide mehrere Teile aus einem Video und ordne sie unter dem Original beliebig an. Ein Regler bestimmt das Tempo der gesamten Folge.",
+        "Kürze oder verschiebe den Originalton für jeden Teil unabhängig vom Bild.",
+        "Beim Zoomen entstehen neue Vorschaubilder und eine feinere Wellenform.",
+        "Animiere Text und Bilder mit Start, Ziel und Zeitdiagramm. Sechs Verläufe reichen von sanft bis federnd oder ruckartig.",
+        "Füge animierte GIFs und stumme Videos als weitere Ebenen ein.",
+        "Die erste veröffentlichte Version enthält Aufnahme, Ideenliste, lokale Entwürfe, Projektdateien und den Export als MP4, WebM, GIF, WebP, PNG, JPG und HEIC."
+      ]
+    }
+  ]
 }

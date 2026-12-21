@@ -97,9 +97,11 @@ dialog p { color:var(--muted); text-wrap:pretty }
 h3 { margin:26px 0 12px; letter-spacing:-.025em }
 #history { list-style:none; margin:0; padding:0 }
 #history li { border-top:1px solid var(--rule); padding:14px 0; font-size:.95rem }
-#history div { display:flex; align-items:baseline; flex-wrap:wrap; gap:2px 12px; justify-content:space-between; margin-bottom:5px }
-#history li:first-child strong { color:var(--tone) }
-time { font-size:.85rem; color:var(--muted); font-variant-numeric:tabular-nums }
+#history h4 { font-size:1.04rem; margin:0; color:var(--tone) }
+#history h5 { font-size:.95rem; margin:14px 0 4px }
+#update-ready { position:sticky; top:0; z-index:3; padding:6px 0; margin-bottom:12px; background:var(--surface); font-size:.95rem }
+#update-ready button { color:var(--ink); text-decoration:underline; text-underline-offset:3px; background:transparent; padding:6px }
+#history time { font-variant-numeric:tabular-nums }
 @media (hover:hover) {
   button:hover,#pins a:hover { box-shadow:inset 0 0 0 2px currentColor }
   article:has(a:hover) { box-shadow:inset 0 0 0 1px var(--tone) }
@@ -154,7 +156,7 @@ time { font-size:.85rem; color:var(--muted); font-variant-numeric:tabular-nums }
   margin-inline:-5px; background:none; box-shadow:none; border:none; border-radius:0;
   cursor:default; user-select:none; -webkit-tap-highlight-color:transparent;
 }
-.release time::before { content:"·"; margin-right:10px }
+.release time { white-space:nowrap }
 #history > li ul { margin:0; padding-inline-start:1.15em; color:var(--muted); line-height:1.5 }
 #history > li li { border:0; padding:2px 0 }
 @media (min-width:351px) and (max-width:450px) {

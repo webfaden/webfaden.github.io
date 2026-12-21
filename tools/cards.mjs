@@ -1,5 +1,5 @@
 import { readFile,writeFile } from 'node:fs/promises';
-import { validate } from '../release-data.js';
+import { validate, monthLabel } from '../release-data.js';
 
 const root = new URL('../',import.meta.url);
 const read = async path => JSON.parse(await readFile(new URL(path,root),'utf8'));
@@ -18,7 +18,7 @@ for (const [article,id,attributes] of html.matchAll(/<article id="([a-z0-9-]+)"(
   }
   const [release] = validate(isPrivate ? {...data, releases:[{...data.current,changes:['Privat']}]} : data,id);
   const title = article.match(/<h2><a [^>]+><span[^>]*>([^<]+)<\/span>/)[1];
-  const date = release.date.split('-').reverse().join('.');
+  const date = monthLabel(release.date);
   const line = '<div class="release">' + number(title, release.version) +
     ' <time datetime="' + release.date + '">' + date + '</time></div>';
   const updated = article.replace(/<\/h2>(?:\s*<div class="release">.*?<\/div>)?/, '</h2>\n          ' + line);

@@ -3,8 +3,15 @@
   "id": "bildwerk",
   "releases": [
     {
+      "version": "0.7.2",
+      "date": "2026-12",
+      "changes": [
+        "Die Versionshistorie fasst alle Änderungen eines Monats unter einer gemeinsamen Überschrift zusammen. Sie zeigt nur Monat und Jahr."
+      ]
+    },
+    {
       "version": "0.7.1",
-      "date": "2026-12-21",
+      "date": "2026-12",
       "changes": [
         "Die Versionsnummer steht in kleiner Schrift neben dem Bildwerk-Logo. Drei schnelle Klicks oder Berührungen öffnen die Versionshistorie.",
         "Bei jeder Version siehst du das Datum und eine Liste der Änderungen."
@@ -12,7 +19,7 @@
     },
     {
       "version": "0.7.0",
-      "date": "2026-12-20",
+      "date": "2026-12",
       "changes": [
         "In der Collage siehst du die Dateinamen bei der Fotoauswahl und unter „Bildgröße“.",
         "Ersetze, drehe oder dupliziere ein ausgewähltes Foto direkt am Bild.",
@@ -22,7 +29,7 @@
     },
     {
       "version": "0.6.0",
-      "date": "2026-12-20",
+      "date": "2026-12",
       "changes": [
         "Prüfe Details vor dem Download. Zoome mit Strg und Mausrad oder zwei Fingern in die Exportvorschau. Die Prozentzahl bringt dich auf 100 %.",
         "Neben „Bildebene“ siehst du das ausgewählte Foto am Namen. Der optionale Auswahlrahmen zeigt seine Position im Bild und bleibt beim Export unsichtbar."
@@ -30,7 +37,7 @@
     },
     {
       "version": "0.5.1",
-      "date": "2026-12-20",
+      "date": "2026-12",
       "changes": [
         "Die Versionsnummer oben am Bildwerk-Logo öffnet diese Übersicht.",
         "Auf schmalen Bildschirmen kannst du durch den ganzen Editor scrollen. Am Ende der Ebenenliste und des Verlaufs scrollt die Seite weiter."
@@ -38,7 +45,7 @@
     },
     {
       "version": "0.5.0",
-      "date": "2026-12-20",
+      "date": "2026-12",
       "changes": [
         "Neue Reihen und Spalten starten in Originalgröße. Du kannst alle Fotos an einem bestimmten Bild ausrichten oder die Breiten und Höhen addieren.",
         "Vergleiche die Anordnungen mit deinen Fotos und speichere eigene Vorlagen. Hilfslinien zeigen gleiche Abstände.",
@@ -48,7 +55,7 @@
     },
     {
       "version": "0.4.0",
-      "date": "2026-12-20",
+      "date": "2026-12",
       "changes": [
         "Eine Reihe passt sich der Höhe deiner Fotos an, eine Spalte der Breite. Auch bei gemischten Formaten bleiben die Bilder vollständig sichtbar.",
         "Wähle einen festen Bildabstand und bestimme für jede Seite, wie viel zusätzlicher Platz frei bleiben soll. Die Vorschau zeigt sofort die Gesamtgröße.",
@@ -57,21 +64,21 @@
     },
     {
       "version": "0.3.2",
-      "date": "2026-12-16",
+      "date": "2026-12",
       "changes": [
         "Wenn die App nicht mehr startet, kannst du die Offline-Version aktualisieren. Deine Entwürfe bleiben erhalten."
       ]
     },
     {
       "version": "0.3.1",
-      "date": "2026-12-16",
+      "date": "2026-12",
       "changes": [
         "Der Offline-Speicher verwendet jetzt die direkte Startadresse. Das behebt einen Fehler beim erneuten Öffnen der App."
       ]
     },
     {
       "version": "0.3.0",
-      "date": "2026-12-15",
+      "date": "2026-12",
       "changes": [
         "Wähle beim Öffnen mehrere Fotos aus und starte direkt mit einer Collage-Vorlage.",
         "Fotos rasten an den Kanten der Bildfläche und anderer Fotos ein. Hilfslinien zeigen die Ausrichtung. Mit Alt kannst du Fotos frei verschieben.",
@@ -81,14 +88,14 @@
     },
     {
       "version": "0.2.0",
-      "date": "2026-12-15",
+      "date": "2026-12",
       "changes": [
         "Fünf Collage-Vorlagen mit einstellbaren Abständen und Farben, automatische Erweiterung der Bildfläche, Handwerkzeug, Pixelzoom und Größenvorschläge beim Export."
       ]
     },
     {
       "version": "0.1.0",
-      "date": "2026-12-15",
+      "date": "2026-12",
       "changes": [
         "Erste Version mit Ebenen, Text, Formen und Markern. Projekte lassen sich mit Verlauf speichern und offline weiterbearbeiten."
       ]

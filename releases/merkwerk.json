@@ -3,15 +3,22 @@
   "id": "merkwerk",
   "releases": [
     {
+      "version": "1.1.3",
+      "date": "2026-12",
+      "changes": [
+        "Die Versionshistorie fasst alle Änderungen eines Monats unter einer gemeinsamen Überschrift zusammen. Sie zeigt nur Monat und Jahr."
+      ]
+    },
+    {
       "version": "1.1.2",
-      "date": "2026-12-21",
+      "date": "2026-12",
       "changes": [
         "Unter Merkwerk steht nur noch die Versionsnummer in kleiner Schrift. Drei schnelle Klicks oder Berührungen öffnen den Verlauf mit Datum und Änderungen."
       ]
     },
     {
       "version": "1.1.1",
-      "date": "2026-12-21",
+      "date": "2026-12",
       "changes": [
         "Die öffentliche Website lässt sich nach dem ersten vollständigen Laden auch ohne Netz wieder öffnen.",
         "Die Einstellungen zeigen an, sobald die Offline-Dateien bereit sind."
@@ -19,7 +26,7 @@
     },
     {
       "version": "1.1.0",
-      "date": "2026-12-21",
+      "date": "2026-12",
       "changes": [
         "Europa mit 51 Länderprofilen, Flaggen und einer interaktiven Karte entdecken.",
         "Neun Spielarten kombinieren, von Wissenskarten und Paaren bis zur Reise über Landgrenzen.",
@@ -29,7 +36,7 @@
     },
     {
       "version": "1.0.1",
-      "date": "2026-12-20",
+      "date": "2026-12",
       "changes": [
         "Nach einer falschen Auswahl siehst du, zu welcher Frage oder zu welchem Foto deine Antwort passt.",
         "Bei Hauptstadtfragen steht das passende Land direkt neben der gewählten Stadt.",
@@ -39,7 +46,7 @@
     },
     {
       "version": "1.0.0",
-      "date": "2026-12-20",
+      "date": "2026-12",
       "changes": [
         "Eigene Stapel und Karten mit Fotos, Fragen und Zusatzinfos anlegen.",
         "Mit Selbstbewertung oder Multiple Choice lernen und fällige Karten wiederholen.",

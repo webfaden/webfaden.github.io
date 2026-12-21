@@ -1,4 +1,4 @@
-import {validate,checkUpdate,older} from './release-data.js';
+import {validate,checkUpdate,older,monthLabel} from './release-data.js';
 
 const cards = [...document.querySelectorAll('article')];
 const pins = document.querySelector('#pins');
@@ -85,7 +85,6 @@ filter();
 const dialog = document.querySelector('#details');
 const historyList = document.querySelector('#history');
 const status = document.querySelector('#history-state');
-const format = new Intl.DateTimeFormat('de-DE', {year:'numeric', month:'2-digit', day:'2-digit',timeZone:'UTC'});
 function item(tag,text) {
   const node = document.createElement(tag);
   node.textContent = text;
@@ -93,18 +92,24 @@ function item(tag,text) {
 }
 
 function showHistory(releases) {
-  historyList.replaceChildren(...releases.map(({version,date,changes}) => {
-    const row = document.createElement('li');
-    const heading = document.createElement('div');
-    heading.append(item('strong','Version ' + version));
-    const time = item('time',format.format(new Date(date)));
-    time.dateTime = date;
-    heading.append(time);
+  const groups = document.createDocumentFragment();
+  let group, month;
+  for (const {version,date,changes} of releases) {
+    if (month !== date) {
+      month = date;
+      group = document.createElement('li');
+      const heading = document.createElement('h4');
+      const time = item('time',monthLabel(date));
+      time.dateTime = date;
+      heading.append(time);
+      group.append(heading);
+      groups.append(group);
+    }
     const list = document.createElement('ul');
     list.append(...changes.map(line => item('li',line)));
-    row.append(heading,list);
-    return row;
-  }));
+    group.append(item('h5','Version ' + version),list);
+  }
+  historyList.replaceChildren(groups);
 }
 
 function bindVersion(button, open) {
@@ -121,6 +126,14 @@ function bindVersion(button, open) {
   });
 }
 
+// Remove the obsolete daily snapshots only. Pins and display preferences stay intact.
+for (const {id} of cards) {
+  try {
+    localStorage.removeItem('webfaden.history.' + id);
+    localStorage.removeItem('webfaden.stamp.' + id);
+  } catch { /* Storage is optional. */ }
+}
+const historyKey = id => 'webfaden.history.month.' + id;
 const histories = new Map();
 const requests = new Map();
 const home = document.querySelector('.brand');
@@ -144,7 +157,7 @@ function displayStamp(card,version,date) {
   const time = card.querySelector('.release time');
   if (time) {
     time.dateTime = date;
-    time.textContent = format.format(new Date(date));
+    time.textContent = monthLabel(date);
   }
 }
 
@@ -176,7 +189,7 @@ async function refresh(card) {
     } catch { /* The HTML still contains the last release number. */ }
     if (card !== home) {
       try {
-        const previous = JSON.parse(localStorage.getItem('webfaden.history.' + id));
+        const previous = JSON.parse(localStorage.getItem(historyKey(id)));
         validate(previous,id);
         if (saved) checkUpdate(previous.releases,saved.releases);
         if (canDisplay(card,previous.releases[0])) saved = previous;
@@ -192,7 +205,7 @@ async function refresh(card) {
     const saved = histories.get(card);
     if (saved) checkUpdate(fresh.releases,saved.releases);
     display(card,fresh);
-    try { localStorage.setItem('webfaden.history.' + id, JSON.stringify(fresh)); } catch {}
+    try { localStorage.setItem(historyKey(id), JSON.stringify(fresh)); } catch {}
   } catch {
     if (visible() && histories.has(card)) status.textContent = 'Gespeicherter Stand. Der aktuelle Abruf ist fehlgeschlagen.';
   }
@@ -207,7 +220,7 @@ async function updatePrivateStamp(card) {
     displayStamp(card,version,date);
     try { localStorage.setItem(key,JSON.stringify({id:card.id,schema:1,current:{version,date}})); } catch {}
   }
-  const key = 'webfaden.stamp.' + card.id;
+  const key = 'webfaden.stamp.month.' + card.id;
   try { apply(JSON.parse(localStorage.getItem(key))); } catch {}
   try {
     const response = await fetch('https://raw.githubusercontent.com/webfaden/webfaden.github.io/main/' + pathOf(card),

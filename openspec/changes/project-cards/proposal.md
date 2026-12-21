@@ -6,7 +6,8 @@ Mit vielen Projekten sollen häufig genutzte Apps direkt erreichbar bleiben. Bes
 
 - Kompakte Karten mit austauschbaren Motiven, eigenem Farbschema und getrennten Aktionen.
 - Persönliche Direktlinks und Projektsuche. Keine Links zum Quellcode.
-- Versionsverlauf mit Veröffentlichungsdatum und Änderungen, auch offline.
+- Versionsverlauf mit Monatsgruppen für die Übersicht und alle sechs Apps, auch offline.
+- Geprüfte Aktualisierungen automatisch übernehmen, laufende Eingaben schützen.
 
 ## Capabilities
 

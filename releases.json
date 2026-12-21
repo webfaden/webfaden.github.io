@@ -3,8 +3,17 @@
   "id": "webfaden",
   "releases": [
     {
+      "version": "1.1.0",
+      "date": "2026-12",
+      "changes": [
+        "Alle Versionshistorien sind nach Monat und Jahr gruppiert. Die Nummer neben webfaden öffnet den Verlauf dieser Seite.",
+        "Schnipsel ist öffentlich zugänglich. Die Projektkarte zeigt jetzt auch die Änderungen am Videoeditor.",
+        "Die Übersicht übernimmt neue Fassungen im Hintergrund. Bei einer laufenden Suche oder geöffneten Details kannst du den Zeitpunkt selbst wählen."
+      ]
+    },
+    {
       "version": "1.0.1",
-      "date": "2026-12-21",
+      "date": "2026-12",
       "changes": [
         "Zeigt eine ältere Installation noch nicht alle Projekte, lässt sich die Übersicht separat aktualisieren. Angepinnte Projekte bleiben erhalten.",
         "Auf kleinen Bildschirmen stehen Nummer und Datum dichter am Projekttitel."
@@ -12,7 +21,7 @@
     },
     {
       "version": "1.0.0",
-      "date": "2026-12-21",
+      "date": "2026-12",
       "changes": [
         "Alle sechs Projektkarten zeigen Version und Veröffentlichungsdatum.",
         "Dreimaliges Antippen der Nummer öffnet den Verlauf. Bei privaten Apps bleibt er geschützt."
