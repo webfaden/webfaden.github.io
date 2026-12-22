@@ -3,6 +3,17 @@
   "id": "merkwerk",
   "releases": [
     {
+      "version": "1.4.0",
+      "date": "2026-12",
+      "changes": [
+        "Lerne in kurzen Runden mit eigenen Wiederholungsterminen für jede Frage. Neue Stufen öffnen sich über Wochen. Auf der Spielwiese kannst du jederzeit frei spielen.",
+        "Wähle die Welt, einen Kontinent oder ein Land aus. In den Steckbriefen kannst du von beschrifteten Nachbarn zur Übersicht herauszoomen.",
+        "Die Auflösung zeigt einen passenden Merkfakt. Für 247 Flaggen gibt es je zwei falsche Varianten und einen eigenen Flaggenfakt mit Quelle.",
+        "Finde im Memory gleiche Motive oder ordne Namen zu. Ein Tipp auf das Spielfeld deckt ein falsches Paar wieder zu.",
+        "Verfolge beim Hören beide Töne, vergleiche deine Wahl mit der Lösung und sieh dir das Intervall auf der Klaviatur an."
+      ]
+    },
+    {
       "version": "1.3.0",
       "date": "2026-12",
       "changes": [
