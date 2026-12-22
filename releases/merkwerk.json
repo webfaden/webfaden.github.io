@@ -3,6 +3,17 @@
   "id": "merkwerk",
   "releases": [
     {
+      "version": "1.7.0",
+      "date": "2026-12",
+      "changes": [
+        "Du kannst mehrere Lernrunden am Tag spielen. Für neue Fragen gibt es nach zwei Stunden eine erste Auffrischung. Dein Lernweg zählt weiterhin die einzelnen Lerntage.",
+        "Im Periodensystem kannst du alle 118 Elemente nachschlagen, Plätze finden, Lücken füllen und Ordnungszahlen ergänzen.",
+        "Memory bietet je nach Motiv vier, acht oder zwölf Paare. Auf dem 5×5-Feld bleibt die Mitte frei.",
+        "Das Spiel mit der falschen Aussage heißt jetzt „Finde den Fehler“.",
+        "Neue Sicherungen verwenden Format 7 für die zusätzlichen Spielfakten. Ältere Sicherungen kannst du weiter öffnen."
+      ]
+    },
+    {
       "version": "1.6.0",
       "date": "2026-12",
       "changes": [

@@ -1,9 +1,9 @@
 // Only the project overview belongs in this cache. Other Pages projects may
 // share this origin, so leave unlisted URLs and unrelated caches alone.
 const prefix = 'webfaden-overview-';
-const cacheName = prefix + '60d92018ec45568a';
+const cacheName = prefix + 'e578f93f8a82e572';
 const checksums = {
-  "/": "96a6565db52276572c90abaaf152c4fd3340335e2811046dceb5f56bc2548341",
+  "/": "d86203afad3af92ee1089dc0ab83f80af9f7ecd827673b0594469b727e7c801a",
   "/release-data.js": "80f2d2e05b811704cd406f486b01888b317dfa0f0956237170afb835c79d7df5",
   "/releases.json": "e69445c6529d3542731099f13fd14094425583374776afad10342600ec5dd2fc",
   "/manifest.webmanifest": "2c24e164485defdeffc616b72cf22af315ccc8f9d45dac1c98b7b180b5ff0300",
@@ -23,7 +23,7 @@ const checksums = {
   "/releases/bildwerk.json": "268c79f9aa55acd75e267b897bbb2e0299e9a77668a065beb2fb4e5315166991",
   "/releases/intervalltimer.json": "a29cd6b6d0ff90959d5a9c54a72df7f43fe93ed6be0e73ea3754ddd0827f0823",
   "/releases/klarzeigen.json": "6043d8374a7b53dd50757113b2e0831bb9763d75ae7997f4fd96470d745c379b",
-  "/releases/merkwerk.json": "906c85f9b17fd183d6de68459b6c8991dcbb4fe9ed4c1154f03110197217f5cf",
+  "/releases/merkwerk.json": "5105c6e5bf09cde198223dd3d04efcd51bbecca4b3beaafa0e6f93714a1497e2",
   "/releases/schnipsel.json": "9ac9622086cd5d14fc8ba022fe2786d107466e8bb9f466627f7e2ea205dd5dc1",
   "/icons/app-192.png": "6bcc1ab5b84c8e6d3f292e0bc1ab5a441d17216caf6ec0450d69c1a6c1cf6870",
   "/icons/app-512.png": "4fe2e892efd215d32e1cf8b8fc84570b52ec50401426fe6992ef5f584b9e00de",
