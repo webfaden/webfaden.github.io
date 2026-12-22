@@ -3,6 +3,16 @@
   "id": "merkwerk",
   "releases": [
     {
+      "version": "1.6.0",
+      "date": "2026-12",
+      "changes": [
+        "Spiele selbst Klavier mit der Tastatur, der Maus oder per Berührung. Zwei klassische Themen kannst du dir vorspielen lassen und in deinem Tempo mitspielen.",
+        "In den Intervall-Steckbriefen kannst du alle Tasten ausprobieren und eigene Töne mit dem Beispiel vergleichen.",
+        "Die Karte zoomt zwischen dem Land und seiner Umgebung. Nach einer weltweiten Lagefrage siehst du die Lösung auf dem Kontinent. Die Karte läuft unter den Bedienelementen weiter.",
+        "Wiederholungen sind als Einladung formuliert. Unter Welt kennenlernen findest du Europa zusammen mit den anderen Kontinenten."
+      ]
+    },
+    {
       "version": "1.5.0",
       "date": "2026-12",
       "changes": [
