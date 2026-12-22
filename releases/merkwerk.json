@@ -3,6 +3,14 @@
   "id": "merkwerk",
   "releases": [
     {
+      "version": "1.5.0",
+      "date": "2026-12",
+      "changes": [
+        "Memory und alle freien Spiele teilen sich pro Fakt bis zu 0,1 Punkte am Tag. Unter Lernen kannst du nachsehen, was dir beim Spielen begegnet ist.",
+        "Nach einer Verwechslung ist die Frage in fünf Minuten wieder dran. Erst bei Unsicherheit an zwei Tagen bekommst du vorübergehend eine kleinere Auswahl. Deine erreichte Stufe bleibt erhalten."
+      ]
+    },
+    {
       "version": "1.4.0",
       "date": "2026-12",
       "changes": [
