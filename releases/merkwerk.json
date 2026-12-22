@@ -3,6 +3,16 @@
   "id": "merkwerk",
   "releases": [
     {
+      "version": "1.3.0",
+      "date": "2026-12",
+      "changes": [
+        "Für Personen kannst du Foto und Name in beide Richtungen üben. Merkwerk merkt sich deine letzte Auswahl. Eigene Zusatzfragen lassen sich jederzeit ergänzen.",
+        "Verdecke einzelne Begriffe auf einer Abbildung mit Unschärfe oder Schwarz. Entscheide pro Bild, ob beim Üben ein Bereich oder alle verdeckt bleiben.",
+        "Unter Entdecken kannst du weltweit, je Kontinent, mit den Bundesländern oder den US-Bundesstaaten spielen. Die bisherigen Europaspiele bleiben erhalten.",
+        "Erkenne Pflanzen an Fotos, höre Intervalle und entdecke Elemente. Probiere Memory, Scharfstellen oder Lügen erkennen aus."
+      ]
+    },
+    {
       "version": "1.2.1",
       "date": "2026-12",
       "changes": [
