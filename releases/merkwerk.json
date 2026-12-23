@@ -3,6 +3,16 @@
   "id": "merkwerk",
   "releases": [
     {
+      "version": "1.9.0",
+      "date": "2026-12",
+      "changes": [
+        "In Lernrunden wechseln sich Länder nach Möglichkeit ab. Geplante Wiederholungen bleiben erhalten.",
+        "Die ganze Weltkarte bleibt beim Ziehen zentriert. Nach dem Vergrößern kannst du den Ausschnitt verschieben. Karte und Flaggen haben einen feinen schwarzen Rand.",
+        "Im Steckbrief siehst du auch nahe Küsten und weitere Landesgrenzen. Linien führen von kleinen Ländern direkt zu ihren Namen.",
+        "Beim Wechsel zwischen Land, Region und Kontinent behält die Karte ihren Platz."
+      ]
+    },
+    {
       "version": "1.8.0",
       "date": "2026-12",
       "changes": [
