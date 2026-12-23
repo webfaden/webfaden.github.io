@@ -3,6 +3,16 @@
   "id": "merkwerk",
   "releases": [
     {
+      "version": "1.8.0",
+      "date": "2026-12",
+      "changes": [
+        "Unter Lernen startest du mit einem Tipp 3, 5 oder 10 Fragen. Die Auswahl richtet sich nach dem Thema. Zusätzliche Übungsfragen lassen deine Lerntermine unverändert.",
+        "Bei einer Verwechslung kannst du beide Pflanzenfotos mit ihren Namen vergleichen und vergrößern. Deine falsche Auswahl ist pastellrot markiert.",
+        "Ein Tipp irgendwo auf die Karte im Steckbrief wechselt zwischen Land, Region und Übersicht. Die Hauptstadt ist mit einem Punkt markiert.",
+        "Klaviatur und Hörprobe nutzen denselben Klang. Schnelle Anschläge derselben Taste bauen keine Lautstärkespitze mehr auf."
+      ]
+    },
+    {
       "version": "1.7.0",
       "date": "2026-12",
       "changes": [
