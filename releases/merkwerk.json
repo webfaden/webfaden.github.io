@@ -3,6 +3,17 @@
   "id": "merkwerk",
   "releases": [
     {
+      "version": "1.10.0",
+      "date": "2026-12",
+      "changes": [
+        "Mehrere Fotos können dieselbe Person oder denselben Begriff zeigen. Für Verwechslungen kannst du eine Eselsbrücke hinterlegen und beide Einträge zusammen üben.",
+        "Im Rückblick kannst du ausprobieren, was du nach längerer Zeit noch weißt. Deine Lerntermine bleiben dabei erhalten.",
+        "Auf der Spielwiese kannst du Flächen schätzen, Hauptstädte markieren und die Welt in acht weiteren Kartenspielen erkunden.",
+        "Auf den regionalen Karten stehen bei ausgewählten Inseln und Überseegebieten der örtliche Name und der zugehörige Staat.",
+        "Entdecke Planeten und Sternbilder, erkenne Pflanzen an ihren Blättern, erforsche mehr Alltagselemente und höre alle Halbtonabstände bis zur Oktave."
+      ]
+    },
+    {
       "version": "1.9.0",
       "date": "2026-12",
       "changes": [
