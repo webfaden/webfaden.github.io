@@ -3,6 +3,17 @@
   "id": "merkwerk",
   "releases": [
     {
+      "version": "1.11.0",
+      "date": "2026-12",
+      "changes": [
+        "Markiere Spiele mit einem Stern und zeige auf jeder Spielwiese nur deine Favoriten an.",
+        "Näher dran bietet drei Schwierigkeitsstufen. Nach deiner Wahl siehst du beide Luftlinien auf einer Karte.",
+        "Vergleiche bis zu sechs Umrisse im selben Maßstab. Wähle die Gebiete per Suche, Liste oder Karte aus.",
+        "In den Kartenspielen kannst du den Ausschnitt wechseln, Fehlversuche räumlich einordnen und die Steckbriefe öffnen.",
+        "Der Hauptstadtpin zeigt Nachbarländer. Beim Grenzgänger gibt es auf Wunsch einen Tipp für den nächsten Schritt."
+      ]
+    },
+    {
       "version": "1.10.0",
       "date": "2026-12",
       "changes": [
