@@ -3,6 +3,14 @@
   "id": "intervalltimer",
   "releases": [
     {
+      "version": "2.8.0",
+      "date": "2026-12",
+      "changes": [
+        "Unter Einstellungen kannst du Timer, Bausteine und abgeschlossene Läufe über einen gemeinsamen Ordner oder Google Drive abgleichen.",
+        "Bei widersprüchlichen Änderungen zeigt eine Tabelle die Unterschiede. Alle anderen Einträge werden weiter abgeglichen."
+      ]
+    },
+    {
       "version": "2.7.1",
       "date": "2026-12",
       "changes": [
