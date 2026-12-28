@@ -19,7 +19,7 @@ if (file && mode === '--haushalt') {
 } else if (!mode) {
   for (const [id,sourceId] of Object.entries(feeds)) {
     const article = html.split('<article id="' + id + '"')[1]?.split('</article>')[0];
-    const origin = article?.match(/<h2><a href="(https:\/\/[a-z0-9.-]+\.chatgpt\.site\/)"/)?.[1];
+    const origin = article?.match(/<h2><a href="(https:\/\/[a-z0-9.-]+\.(?:chatgpt\.site|webfaden\.workers\.dev)\/)"/)?.[1];
     if (!origin || article.includes('data-private')) throw Error('Keine öffentliche Quelle für ' + id);
     const snapshot = new URL('releases/' + id + '.json',root);
     const saved = validate(await read(snapshot),id);
