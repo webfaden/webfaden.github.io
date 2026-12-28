@@ -22,7 +22,7 @@ const url = 'http://127.0.0.1:' + server.address().port;
 const browser = await chromium.launch({executablePath:process.env.BROWSER_EXECUTABLE || undefined});
 try {
   const context = await browser.newContext();
-  await context.route('https://*.chatgpt.site/**',route=>route.fulfill({body:'Ziel'}));
+  for (const host of ['*.chatgpt.site','*.webfaden.workers.dev']) await context.route('https://' + host + '/**',route=>route.fulfill({body:'Ziel'}));
   await context.route('https://raw.githubusercontent.com/**',route=>route.abort());
   const page = await context.newPage();
   page.setDefaultTimeout(5000);

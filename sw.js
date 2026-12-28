@@ -1,11 +1,11 @@
 // Only the project overview belongs in this cache. Other Pages projects may
 // share this origin, so leave unlisted URLs and unrelated caches alone.
 const prefix = 'webfaden-overview-';
-const cacheName = prefix + 'cdbe28ae89122083';
+const cacheName = prefix + '20a57a413ba16bfc';
 const checksums = {
-  "/": "ad5641c073c4f3c3bba9bead847825b60b5caa536d8d0a98de3885cecd53acd8",
+  "/": "2b7ad11f51da59e3d7779b9fd6903efc333dce71aa9bfe0352ccb8ad9eb3cc19",
   "/release-data.js": "80f2d2e05b811704cd406f486b01888b317dfa0f0956237170afb835c79d7df5",
-  "/releases.json": "e69445c6529d3542731099f13fd14094425583374776afad10342600ec5dd2fc",
+  "/releases.json": "660c371a67a15847685051190cb7ccef20e7702801654ef377957bda29b6bdf1",
   "/manifest.webmanifest": "2c24e164485defdeffc616b72cf22af315ccc8f9d45dac1c98b7b180b5ff0300",
   "/icons/apple-touch-icon.png": "8caab6667480f3093a1546e8817450165d966a4c5d76906b61baaa7f5efc44a9",
   "/faden.svg": "efef3352bb7c626af29690cbe1aeff60957209daf564a13705ac905241f1e25e",
