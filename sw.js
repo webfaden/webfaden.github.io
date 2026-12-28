@@ -1,11 +1,11 @@
 // Only the project overview belongs in this cache. Other Pages projects may
 // share this origin, so leave unlisted URLs and unrelated caches alone.
 const prefix = 'webfaden-overview-';
-const cacheName = prefix + '13f684572fc9f0f7';
+const cacheName = prefix + '20a57a413ba16bfc';
 const checksums = {
-  "/": "9e619acbafc2f75b9efc37e5d2a5f782aa89dbfb1b2c418085c636e4a73be764",
+  "/": "2b7ad11f51da59e3d7779b9fd6903efc333dce71aa9bfe0352ccb8ad9eb3cc19",
   "/release-data.js": "80f2d2e05b811704cd406f486b01888b317dfa0f0956237170afb835c79d7df5",
-  "/releases.json": "e69445c6529d3542731099f13fd14094425583374776afad10342600ec5dd2fc",
+  "/releases.json": "660c371a67a15847685051190cb7ccef20e7702801654ef377957bda29b6bdf1",
   "/manifest.webmanifest": "2c24e164485defdeffc616b72cf22af315ccc8f9d45dac1c98b7b180b5ff0300",
   "/icons/apple-touch-icon.png": "8caab6667480f3093a1546e8817450165d966a4c5d76906b61baaa7f5efc44a9",
   "/faden.svg": "efef3352bb7c626af29690cbe1aeff60957209daf564a13705ac905241f1e25e",
@@ -21,9 +21,9 @@ const checksums = {
   "/schnipsel.svg": "7d16bd7fcb049cca87fc8cd7757f30b5e5fb2599b5651dfaae24c8975a2bbe05",
   "/releases/haushalt.json": "4400fb6131bfc8da6741033b702e9af66e5f387e8566109882a25b36aacce5ae",
   "/releases/bildwerk.json": "268c79f9aa55acd75e267b897bbb2e0299e9a77668a065beb2fb4e5315166991",
-  "/releases/intervalltimer.json": "a29cd6b6d0ff90959d5a9c54a72df7f43fe93ed6be0e73ea3754ddd0827f0823",
+  "/releases/intervalltimer.json": "791b561b15a0352556c1fe0863f6fbb5c906211dae421ae7d07a0632739e8eb4",
   "/releases/klarzeigen.json": "6043d8374a7b53dd50757113b2e0831bb9763d75ae7997f4fd96470d745c379b",
-  "/releases/merkwerk.json": "34e5f171975d311b7345f157e78e4721ffac06357bbaca8542d1990916bfde7a",
+  "/releases/merkwerk.json": "9c81f82f10ad1a0404c7761e3ac7430e0ff50cf53ed2711f33b8dccbf34a7ba3",
   "/releases/schnipsel.json": "9ac9622086cd5d14fc8ba022fe2786d107466e8bb9f466627f7e2ea205dd5dc1",
   "/icons/app-192.png": "6bcc1ab5b84c8e6d3f292e0bc1ab5a441d17216caf6ec0450d69c1a6c1cf6870",
   "/icons/app-512.png": "4fe2e892efd215d32e1cf8b8fc84570b52ec50401426fe6992ef5f584b9e00de",

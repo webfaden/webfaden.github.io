@@ -3,6 +3,13 @@
   "id": "webfaden",
   "releases": [
     {
+      "version": "1.1.1",
+      "date": "2026-12",
+      "changes": [
+        "Der Intervalltimer öffnet unter seiner neuen Adresse. Eigene Timer kannst du dort mit einer exportierten Sicherung aus der bisherigen App übernehmen."
+      ]
+    },
+    {
       "version": "1.1.0",
       "date": "2026-12",
       "changes": [
