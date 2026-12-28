@@ -3,6 +3,15 @@
   "id": "bildwerk",
   "releases": [
     {
+      "version": "0.8.0",
+      "date": "2026-12",
+      "changes": [
+        "Rechtecke, Ellipsen und Vielecke können den Bereich darunter weichzeichnen oder verpixeln. Die Intensität stellst du stufenlos ein.",
+        "Mit „Vieleck“ setzt du die Ecken einer Fläche selbst. Jede Ecke lässt sich danach verschieben.",
+        "Pfeile und Linien haben eine eigene Schaltfläche. Unter „Formen“ findest du Rechtecke, Ellipsen und Vielecke."
+      ]
+    },
+    {
       "version": "0.7.2",
       "date": "2026-12",
       "changes": [
