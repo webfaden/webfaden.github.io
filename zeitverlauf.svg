@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="360" viewBox="0 0 600 360">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#d58bc0"/><stop offset=".6" stop-color="#f6b9c0"/><stop offset="1" stop-color="#ffe0b8"/></linearGradient>
+    <filter id="shadow" x="-60%" y="-50%" width="220%" height="220%"><feGaussianBlur stdDeviation="14"/></filter>
+  </defs>
+  <rect width="600" height="360" fill="url(#sky)"/>
+  <circle cx="506" cy="96" r="60" fill="#fff0c0"/>
+  <path fill="#ffe9e2" d="M-15 104q26-10 42-8 22-22 50-3l62 11ZM436 150q28-10 56-9 22-18 46 2l40 7Z"/>
+  <path fill="#c577ac" d="M0 214q80-62 170-30t190-10 240 22v164H0Z"/>
+  <g fill="#8b3f78"><path d="M22 236v-58l34-26 34 26v58ZM500 232v-76h66v76Z"/><path d="m492 158 41-30 41 30Z"/></g>
+  <g fill="#ffe2a6"><path d="M38 188h12v16H38ZM62 188h12v16H62ZM514 172h13v17h-13ZM540 172h13v17h-13ZM514 202h13v17h-13ZM540 202h13v17h-13Z"/></g>
+  <path fill="#9d4c88" d="M0 240q130-34 270-6t330-18v144H0Z"/>
+  <path fill="#5f2a56" d="M0 300q150-38 310-8t290-24v92H0Z"/>
+  <rect x="116" y="58" width="368" height="264" rx="28" fill="#3a1233" opacity=".4" filter="url(#shadow)"/>
+  <rect x="116" y="40" width="368" height="264" rx="28" fill="#fffaf8"/>
+  <path stroke="#ecd3e2" stroke-width="4" stroke-linecap="round" d="M160 66v212"/>
+  <circle cx="160" cy="94" r="17" fill="#b04a93"/>
+  <path d="M-6-8H3L7-4V8H-6ZM-2 0h5m-5 4h5" transform="translate(160 94)" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <g font-family="Helvetica Neue,Arial,sans-serif"><text x="196" y="89" font-size="17" fill="#80617a">12. Oktober</text><text x="196" y="112" font-size="22" font-weight="700" fill="#43203c">Mietvertrag</text></g>
+  <circle cx="160" cy="172" r="17" fill="#e0705a"/>
+  <path d="M-8-6H8V6H-8Zm0 1 8 6 8-6" transform="translate(160 172)" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <g font-family="Helvetica Neue,Arial,sans-serif"><text x="196" y="167" font-size="17" fill="#80617a">3. November</text><text x="196" y="190" font-size="22" font-weight="700" fill="#43203c">E-Mail an Verwaltung</text></g>
+  <circle cx="160" cy="250" r="17" fill="#5a7fc0"/>
+  <path d="M-7-6H7V4H0l-4 4V4h-3Z" transform="translate(160 250)" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <g font-family="Helvetica Neue,Arial,sans-serif"><text x="196" y="245" font-size="17" fill="#80617a">8. Dezember</text><text x="196" y="268" font-size="22" font-weight="700" fill="#43203c">Antwort erhalten</text></g>
+</svg>

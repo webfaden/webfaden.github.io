@@ -3,6 +3,14 @@
   "id": "webfaden",
   "releases": [
     {
+      "version": "1.2.0",
+      "date": "2026-12",
+      "changes": [
+        "Vier weitere Projekte sind dabei: Zeitverlauf, Tastenraum, Fitnesstests und Designsammlung.",
+        "Bildwerk, Klarzeigen, Merkwerk und Schnipsel öffnen unter neuen Adressen. Eigene Daten kannst du mit einer Sicherung oder Projektdatei aus der bisherigen App übernehmen."
+      ]
+    },
+    {
       "version": "1.1.1",
       "date": "2026-12",
       "changes": [
