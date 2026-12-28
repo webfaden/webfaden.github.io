@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "id": "zeitverlauf",
+  "releases": [
+    {
+      "version": "0.3.0",
+      "date": "2026-12",
+      "changes": [
+        "Verläufe einzeln oder über eine gemeinsame Übersichtsdatei öffnen.",
+        "Fixkosten als eigenen Verlauf führen und verknüpfte Beträge auch in Notizen nutzen.",
+        "Antworten mit Ereignissen, E-Mail-Zitaten oder frei beschriebenen Quellen belegen.",
+        "Zeiträume, Fortschritt und wichtige Stationen im Überblick vergleichen."
+      ]
+    },
+    {
+      "version": "0.2.0",
+      "date": "2026-12",
+      "changes": [
+        "Antworten festhalten, wieder filtern und auf breiten Bildschirmen die Mittellinie ausprobieren.",
+        "Zählerstände als Tabelle und Balkendiagramm vergleichen.",
+        "Bewerbungen mit Ausschreibung, Kontakt, Status und Nachfragetermin verfolgen.",
+        "E-Mails und Bilder öffnen, PDF-Stellen markieren und nebeneinander lesen.",
+        "Einzelne Verläufe sichern und verknüpfte Fixkosten mit ihren Quellen abgleichen."
+      ]
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-12",
+      "changes": [
+        "Sammlungen, Vorgänge und Beiträge im Zeitstrahl durchsuchen.",
+        "Themen, einzelne Fragen und ausstehende Rückmeldungen verfolgen.",
+        "Erinnerungen anlegen, Termine exportieren und alle Daten lokal sichern."
+      ]
+    }
+  ]
+}

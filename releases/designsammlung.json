@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "id": "designsammlung",
+  "releases": [
+    {
+      "version": "0.1.0",
+      "date": "2026-12",
+      "changes": [
+        "Zehn laufende Uhren zeigen Folienprägung, Blindprägung und Stanzung.",
+        "Entwürfe lassen sich filtern, als Favoriten merken und über eine feste Kennung wiederfinden.",
+        "Jede Uhr lässt sich mit dem Uhrenmodul in ein anderes Webprojekt einbauen."
+      ]
+    }
+  ]
+}

@@ -10,7 +10,9 @@ const read = async url => JSON.parse(await readFile(url,'utf8'));
 const save = (url,data) => writeFile(url,JSON.stringify(data,null,2)+'\n');
 const feeds = {
   bildwerk:'bildwerk', intervalltimer:'intervalltimer', klarzeigen:'klarzeigen', merkwerk:'merkwerk',
-  schnipsel:'65745e76-4184-48b3-a5ea-f68bfc6dcaa9'
+  schnipsel:'65745e76-4184-48b3-a5ea-f68bfc6dcaa9',
+  zeitverlauf:'zeitverlauf', tastenraum:'tastenraum', fitnesstests:'a9b79c06-13a2-46ed-8282-15db95c67c9b',
+  designsammlung:'dc-6fe8-7363'
 };
 const [mode,file,confirmed] = process.argv.slice(2);
 if (file && mode === '--haushalt') {

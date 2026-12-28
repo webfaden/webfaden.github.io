@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "id": "fitnesstests",
+  "releases": [
+    {
+      "version": "0.3.0",
+      "date": "2026-12",
+      "changes": [
+        "Alle Disziplinen zusammen anzeigen und nach Trainingsort filtern.",
+        "Punkte und Abzeichenstufen direkt in der Disziplin für eigene Beispielwerte nachschlagen.",
+        "Neue Sportfiguren und eine vereinfachte Übersicht mit einem einzigen Profilzugang."
+      ]
+    },
+    {
+      "version": "0.2.0",
+      "date": "2026-12",
+      "changes": [
+        "Persönliche Rekorde nach Disziplin, Messart und Testkontext vergleichen.",
+        "Laufstrecken, Kraftübungen und weitere Disziplinen nach Trainingsort auswählen.",
+        "FTA-Stationen einzeln speichern und später fortsetzen. Einzeltests direkt eintragen.",
+        "Technikzeichnungen, Vorlauf und Taktsignale für Kraftübungen nutzen."
+      ]
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-12",
+      "changes": [
+        "Einzeltests und Gesamtwertungen des Schweizer FTA lokal festhalten.",
+        "Messwerte und Punkte nach Datum, Alter und Testart vergleichen.",
+        "Übungen zu jeder Disziplin nachschlagen und Daten als Datei sichern."
+      ]
+    }
+  ]
+}
