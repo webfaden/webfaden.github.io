@@ -55,6 +55,10 @@ input::placeholder { color:var(--muted) }
 #klarzeigen,[data-id=klarzeigen] { --base:#8654b7; --bright:#d4acff }
 #merkwerk,[data-id=merkwerk] { --base:#007f98; --bright:#7bdcea }
 #schnipsel,[data-id=schnipsel] { --base:#ce3958; --bright:#ff9eae }
+#zeitverlauf,[data-id=zeitverlauf] { --base:#a8428b; --bright:#f3a6db }
+#tastenraum,[data-id=tastenraum] { --base:#5b50cc; --bright:#b5adff }
+#fitnesstests,[data-id=fitnesstests] { --base:#4d8438; --bright:#a9dc8f }
+#designsammlung,[data-id=designsammlung] { --base:#a06a12; --bright:#f0c874 }
 article,[data-id] {
   --tone:color-mix(in srgb,var(--base,var(--accent)) 73%,black);
   --wash:color-mix(in srgb,var(--base,var(--accent)) var(--blend),var(--surface));
