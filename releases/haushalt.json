@@ -3,6 +3,15 @@
   "id": "haushalt",
   "releases": [
     {
+      "version": "0.67.0",
+      "date": "2026-12",
+      "changes": [
+        "Bei Cloudflare kannst du die App ohne Konto nutzen. Alles bleibt dann nur in deinem Browser, auch ohne Internet.",
+        "Du kannst dort Personen anlegen, deinen Haushalt als Datei sichern und aus einer Datei wiederherstellen.",
+        "Die Datei lässt sich später in ein Konto übernehmen, um den Haushalt zu teilen oder auf mehreren Geräten zu nutzen."
+      ]
+    },
+    {
       "version": "0.55.0",
       "date": "2026-12",
       "changes": [
