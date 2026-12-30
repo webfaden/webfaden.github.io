@@ -8,12 +8,12 @@ const latest = {version:'0.10.0',date:'2026-01',changes:['Neue Fassung']};
 const data = {id:'haushalt',schema:1,releases:[previous]};
 const source = {id:'haushalt',schema:1,releases:[{...latest,internal:'intern'}],archive:[previous]};
 
-test('Nur die bestätigte Produktion ergänzen und den bisherigen Verlauf erhalten', () => {
-  const next = publishedSnapshot(data,source,latest.version);
+test('Nur die veröffentlichte Fassung ergänzen und den bisherigen Verlauf erhalten', () => {
+  const next = publishedSnapshot(data,source);
   assert.deepEqual(next,{...data,releases:[latest,previous]});
-  assert.deepEqual(publishedSnapshot(next,source,latest.version),next);
-  assert.throws(() => publishedSnapshot(data,source,previous.version));
-  assert.throws(() => publishedSnapshot(data,{...source,releases:[{...latest,build:'test'}]},latest.version));
+  assert.deepEqual(publishedSnapshot(next,source),next);
+  assert.throws(() => publishedSnapshot(next,{...source,releases:[previous]}));
+  assert.throws(() => publishedSnapshot(data,{...source,releases:[{...latest,build:'test'}]}));
 });
 
 test('Ein Tagesdatum oder ungültiger Monat darf nicht in die Übersicht gelangen', () => {
@@ -21,7 +21,7 @@ test('Ein Tagesdatum oder ungültiger Monat darf nicht in die Übersicht gelange
     assert.throws(() => validate({...data,releases:[{...previous,date}]},data.id));
   }
   assert.throws(() => validate({...data,releases:[{...previous,changes:['Stand 09.01.2026']}]},data.id));
-  assert.throws(() => publishedSnapshot({...data,id:'schnipsel'},source,latest.version));
+  assert.throws(() => publishedSnapshot({...data,id:'schnipsel'},source));
 });
 
 test('Echte Daten, dreiteilige Nummern und vollständige Historie erzwingen', () => {
