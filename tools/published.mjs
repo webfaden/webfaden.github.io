@@ -1,14 +1,14 @@
 import { validate } from '../release-data.js';
 
-// Only import the head of the package the publisher has confirmed as live.
-// In particular, never copy a private history or a test archive to Pages.
-export function publishedSnapshot(previous, source, confirmed) {
+// Only import the head of the feed at the public address. In particular, never
+// copy versions that were tested privately before.
+export function publishedSnapshot(previous, source) {
   const {id} = previous;
   const {version,date,changes} = source.releases[0];
   const entry = {version,date,changes};
   validate({schema:source.schema,id,releases:[entry]},id);
-  if (id !== 'haushalt' || source.id !== id || version !== confirmed || source.releases[0].build) {
-    throw Error('Bestätigte Produktionsversion erforderlich');
+  if (id !== 'haushalt' || source.id !== id || source.releases[0].build) {
+    throw Error('Veröffentlichte Version erforderlich');
   }
   const saved = validate(previous,id);
   if (version === saved[0].version && date === saved[0].date) return previous;
