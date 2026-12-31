@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "id": "wuerfelrennen",
+  "releases": [
+    {
+      "version": "1.2.0",
+      "date": "2026-12",
+      "changes": [
+        "Ereigniskarten rollen wie bei einer Slotmachine aus: erst die Art, dann das Ereignis",
+        "Der Würfel rollt über den ganzen Bildschirm",
+        "Wurfkraft wächst gleichmäßig mit dem Tempo der Hand, ohne Sprung bei mittlerem Schwung",
+        "Der Name zoomt kurz heran, wenn jemand Neues an der Reihe ist",
+        "Sternenregen, wenn eine Figur ins Ziel kommt, und ein Feuerwerk beim Sieg",
+        "Rennverlauf als Diagramm zum Abspielen, mit Namen, Datum und Uhrzeit als Video speicherbar"
+      ]
+    },
+    {
+      "version": "1.1.0",
+      "date": "2026-12",
+      "changes": [
+        "Neues Spielfeld: ein verwirbelter Rundweg mit Zielspiralen in die Mitte",
+        "Der Würfel liegt in der Hand, schwingt mit und rollt mit echter Physik. Je schneller der Wurf, desto stärker",
+        "Fallenlassen zählt nicht, der Würfel muss sich mindestens einmal drehen",
+        "12 zusätzliche Karten, viel mehr davon mit einem Wurf und mit der Chance, sich freizuwürfeln",
+        "Ein Bonus für die Tasche: Ausweichen, Doppelwurf, Würfeldreher oder Neuer Wurf",
+        "Kleinere Wartefiguren. Laufende Partien gehen weiter"
+      ]
+    },
+    {
+      "version": "1.0.0",
+      "date": "2026-12",
+      "changes": [
+        "Laufspiel für zwei bis vier Personen an einem Gerät",
+        "Zwölf Figuren und zehn Farben zur freien Wahl",
+        "Würfel zum Ziehen und Loslassen",
+        "21 Ereigniskarten auf den Fragezeichenfeldern",
+        "Drei Spiellängen und eine gedrehte Ansicht für gegenüber sitzende Personen",
+        "Unterbrochene Partien lassen sich fortsetzen, auch ohne Internet"
+      ]
+    }
+  ]
+}

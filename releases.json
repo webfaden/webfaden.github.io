@@ -3,6 +3,13 @@
   "id": "webfaden",
   "releases": [
     {
+      "version": "1.4.0",
+      "date": "2026-12",
+      "changes": [
+        "Zwei Spiele sind dabei: Würfelrennen und Silvesterspiel."
+      ]
+    },
+    {
       "version": "1.3.0",
       "date": "2026-12",
       "changes": [

@@ -59,6 +59,8 @@ input::placeholder { color:var(--muted) }
 #tastenraum,[data-id=tastenraum] { --base:#5b50cc; --bright:#b5adff }
 #fitnesstests,[data-id=fitnesstests] { --base:#4d8438; --bright:#a9dc8f }
 #designsammlung,[data-id=designsammlung] { --base:#a06a12; --bright:#f0c874 }
+#wuerfelrennen,[data-id=wuerfelrennen] { --base:#c4307e; --bright:#ff9fcb }
+#silvesterspiel,[data-id=silvesterspiel] { --base:#12666a; --bright:#7fe0d4 }
 article,[data-id] {
   --tone:color-mix(in srgb,var(--base,var(--accent)) 73%,black);
   --wash:color-mix(in srgb,var(--base,var(--accent)) var(--blend),var(--surface));
