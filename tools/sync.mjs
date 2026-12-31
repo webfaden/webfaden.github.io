@@ -13,7 +13,7 @@ const feeds = {
   bildwerk:'bildwerk', intervalltimer:'intervalltimer', klarzeigen:'klarzeigen', merkwerk:'merkwerk',
   schnipsel:'65745e76-4184-48b3-a5ea-f68bfc6dcaa9',
   zeitverlauf:'zeitverlauf', tastenraum:'tastenraum', fitnesstests:'a9b79c06-13a2-46ed-8282-15db95c67c9b',
-  designsammlung:'dc-6fe8-7363', wuerfelrennen:'wuerfelrennen', silvesterspiel:'silvesterspiel'
+  designsammlung:'dc-6fe8-7363', wuerfelrennen:'wuerfelrennen', silvesterspiel:'silvesterspiel', gewichtsreise:'gewichtsreise'
 };
 for (const [id,sourceId] of Object.entries(feeds)) {
   const article = html.split('<article id="' + id + '"')[1]?.split('</article>')[0];
