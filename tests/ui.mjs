@@ -37,7 +37,7 @@ try {
     !localStorage.getItem('webfaden.history.haushalt')));
   const snapshots = new Map();
   assert.equal(await page.locator('a[href*="github.com"]').count(), 0);
-  assert.equal(await page.locator('article a[target="_blank"][rel~="noopener"][rel~="noreferrer"]').count(), 12);
+  assert.equal(await page.locator('article a[target="_blank"][rel~="noopener"][rel~="noreferrer"]').count(), 13);
   for (const [id,query] of [['merkwerk','Europa'],['schnipsel','Videobearbeitung']]) {
     await page.getByRole('searchbox').fill(query);
     const link = page.locator('article:visible h2 a');
@@ -45,7 +45,7 @@ try {
   }
   await page.getByRole('searchbox').fill('');
   console.log('Projektlinks OK');
-  for (const id of ['haushalt','bildwerk','klarzeigen','intervalltimer','merkwerk','schnipsel','zeitverlauf','tastenraum','fitnesstests','designsammlung','wuerfelrennen','silvesterspiel']) {
+  for (const id of ['haushalt','bildwerk','klarzeigen','intervalltimer','merkwerk','schnipsel','zeitverlauf','tastenraum','fitnesstests','designsammlung','wuerfelrennen','silvesterspiel','gewichtsreise']) {
     const snapshot = JSON.parse(await readFile(new URL('../releases/' + id + '.json',import.meta.url)));
     snapshots.set(id,snapshot.releases);
     const {version,date} = snapshot.releases[0];

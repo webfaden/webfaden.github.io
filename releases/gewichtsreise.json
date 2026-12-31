@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "id": "gewichtsreise",
+  "releases": [
+    {
+      "version": "0.1.0",
+      "date": "2026-12",
+      "changes": [
+        "Erste Fassung: Name, Gewicht und PIN eintragen, eigenes Ziel festlegen und jederzeit anpassen.",
+        "Jeder Eintrag bringt die Gruppe auf einer gemeinsamen Weltreise weiter.",
+        "Verlauf für alle mit Filter nach Personen und Zeitraum."
+      ]
+    }
+  ]
+}
