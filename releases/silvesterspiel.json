@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "id": "silvesterspiel",
+  "releases": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12",
+      "changes": [
+        "Vier Personen spielen an einem Tablet gemeinsam gegen das alte Jahr.",
+        "Acht Spielarten mit gegenseitigen Fragen, Schätzen, Erklären und einem Countdown zu viert.",
+        "Das alte Jahr stellt Regeln auf und bekommt Punkte, wenn ihr dagegen verstoßt."
+      ]
+    }
+  ]
+}
