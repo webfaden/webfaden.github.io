@@ -3,6 +3,15 @@
   "id": "gewichtsreise",
   "releases": [
     {
+      "version": "0.3.0",
+      "date": "2027-01",
+      "changes": [
+        "Beim Eintragen gibst du dein Kürzel ein. Die Liste aller Namen entfällt dort.",
+        "Nach einem Eintrag erkennt dich das Gerät zwei Wochen lang, dann genügt das Gewicht ohne PIN.",
+        "Am selben Gerät können mehrere Personen eintragen und schnell wechseln. Jede lässt sich dort auch vergessen."
+      ]
+    },
+    {
       "version": "0.2.0",
       "date": "2027-01",
       "changes": [
