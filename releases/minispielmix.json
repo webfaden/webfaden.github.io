@@ -3,6 +3,14 @@
   "id": "minispielmix",
   "releases": [
     {
+      "version": "1.1.0",
+      "date": "2027-01",
+      "changes": [
+        "Stoppuhr: Die Zeit läuft immer gleichmäßig. „Uhr mit Lücken“ ersetzt die Schlingeruhr und zeigt die Zeit nur ab und zu.",
+        "Stoppuhr: Neu ist „Stopp beim Signal“, ein Reaktionsspiel. Sobald das Feld rot wird, zählt die schnellste Hand."
+      ]
+    },
+    {
       "version": "1.0.0",
       "date": "2027-01",
       "changes": [
