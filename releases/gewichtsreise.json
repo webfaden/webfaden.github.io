@@ -3,6 +3,15 @@
   "id": "gewichtsreise",
   "releases": [
     {
+      "version": "0.2.0",
+      "date": "2027-01",
+      "changes": [
+        "Einträge gelten immer für heute. Nachtragen für vergangene Tage ist nicht mehr möglich.",
+        "Neue Verwaltung mit Admin-Code: Namen, Ziele, PINs und Einträge anpassen.",
+        "Zwei Personen lassen sich in der Verwaltung samt Verlauf zusammenführen."
+      ]
+    },
+    {
       "version": "0.1.0",
       "date": "2026-12",
       "changes": [

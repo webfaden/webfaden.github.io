@@ -1,9 +1,9 @@
 // Only the project overview belongs in this cache. Other Pages projects may
 // share this origin, so leave unlisted URLs and unrelated caches alone.
 const prefix = 'webfaden-overview-';
-const cacheName = prefix + '64c9a63a78f39b21';
+const cacheName = prefix + 'c0d21b1586725a51';
 const checksums = {
-  "/": "86861b61f5c9d4ece9ee8232d572f5e5a4072e41f5132001fa4580c02025a1af",
+  "/": "2afe16a17bffc7985966102291393a9abc5be1738a29c069c8807b375a5e07a8",
   "/release-data.js": "80f2d2e05b811704cd406f486b01888b317dfa0f0956237170afb835c79d7df5",
   "/releases.json": "c7b7e3376b38867fd4e9a1e6f7ff90b3b932165fc25efa45513f725e021fade4",
   "/manifest.webmanifest": "2c24e164485defdeffc616b72cf22af315ccc8f9d45dac1c98b7b180b5ff0300",
@@ -38,7 +38,7 @@ const checksums = {
   "/releases/designsammlung.json": "ad4c79709f6c30ce8220f167db2769109a5b26c848f5a8ac19fb26579b036016",
   "/releases/wuerfelrennen.json": "6f3f44c46630f0aec612159a0d8606d22f803d105498be6d3665b124bd660b28",
   "/releases/silvesterspiel.json": "5a9f01be9c17385c64ca69d1648ef8e42539012cbaf0d5a66d69a41d7dced489",
-  "/releases/gewichtsreise.json": "7f0e70f6446ec3ed86187d72d9c14b9b37b019d14b7d0e9e84542724998a54c7",
+  "/releases/gewichtsreise.json": "63c62e50330a33910382cc35f1c6c2fcfd2a8c9b07796a6dcfb95ef07ac808c9",
   "/icons/app-192.png": "6bcc1ab5b84c8e6d3f292e0bc1ab5a441d17216caf6ec0450d69c1a6c1cf6870",
   "/icons/app-512.png": "4fe2e892efd215d32e1cf8b8fc84570b52ec50401426fe6992ef5f584b9e00de",
   "/icons/maskable.png": "5c85ae2e4972a40a41d75725beab4e8f3d104d31fc73ee248eb517b3265bbfcb"
