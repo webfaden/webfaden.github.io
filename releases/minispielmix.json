@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "id": "minispielmix",
+  "releases": [
+    {
+      "version": "1.0.0",
+      "date": "2027-01",
+      "changes": [
+        "Sieben Minispiele mit 23 Varianten für zwei bis vier Personen an einem Gerät.",
+        "Als Mix mit Glücksrad oder einzeln spielbar, mit frei wählbaren Spielen und Varianten.",
+        "Regel und Proberunde vor jedem Spiel, Sterne und Siegerehrung am Ende des Mix."
+      ]
+    }
+  ]
+}
