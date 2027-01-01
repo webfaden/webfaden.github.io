@@ -3,6 +3,14 @@
   "id": "silvesterspiel",
   "releases": [
     {
+      "version": "1.1.0",
+      "date": "2027-01",
+      "changes": [
+        "Das Spiel lässt sich als App installieren.",
+        "Nach dem ersten Aufruf startet es auch ohne Netz."
+      ]
+    },
+    {
       "version": "1.0.0",
       "date": "2026-12",
       "changes": [
