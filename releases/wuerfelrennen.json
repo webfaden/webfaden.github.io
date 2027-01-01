@@ -3,6 +3,27 @@
   "id": "wuerfelrennen",
   "releases": [
     {
+      "version": "1.4.0",
+      "date": "2027-01",
+      "changes": [
+        "Ziehen geht auch mit einem Tipp auf den Zielpunkt",
+        "Spezialfelder bleiben unter der Zielanzeige sichtbar",
+        "Auszeichnungen in der Rangliste, zum Beispiel für die meisten Sechsen oder Rauswürfe",
+        "Zeitlupe, wenn ein Wurf über den Sieg entscheiden kann, höchstens einmal pro Person",
+        "Der Würfel nimmt die Farbe der Person an, die dran ist"
+      ]
+    },
+    {
+      "version": "1.3.0",
+      "date": "2027-01",
+      "changes": [
+        "Texte und Farbwahl passen auf allen Bildschirmen, auch im Hochformat und mit großer Schrift",
+        "Eigene Farbe frei wählbar, am Ende der Farbwahl",
+        "Der Würfel kippt natürlicher über seine Kanten, statt zu rutschen, und bleibt kurz liegen",
+        "Würfe-Übersicht am Ende: wer welche Zahl wie oft geworfen hat"
+      ]
+    },
+    {
       "version": "1.2.0",
       "date": "2026-12",
       "changes": [
