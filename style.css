@@ -62,6 +62,7 @@ input::placeholder { color:var(--muted) }
 #wuerfelrennen,[data-id=wuerfelrennen] { --base:#c4307e; --bright:#ff9fcb }
 #silvesterspiel,[data-id=silvesterspiel] { --base:#12666a; --bright:#7fe0d4 }
 #gewichtsreise,[data-id=gewichtsreise] { --base:#c7523a; --bright:#ffab94 }
+#minispielmix,[data-id=minispielmix] { --base:#3d55a8; --bright:#a9bcff }
 article,[data-id] {
   --tone:color-mix(in srgb,var(--base,var(--accent)) 73%,black);
   --wash:color-mix(in srgb,var(--base,var(--accent)) var(--blend),var(--surface));

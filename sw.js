@@ -1,15 +1,15 @@
 // Only the project overview belongs in this cache. Other Pages projects may
 // share this origin, so leave unlisted URLs and unrelated caches alone.
 const prefix = 'webfaden-overview-';
-const cacheName = prefix + '64c9a63a78f39b21';
+const cacheName = prefix + '67a7b4542ebc3ae3';
 const checksums = {
-  "/": "86861b61f5c9d4ece9ee8232d572f5e5a4072e41f5132001fa4580c02025a1af",
+  "/": "9c16956e4196b3343aeb900354649322e5cc72335061df0db6d2ee8fc4fd5dba",
   "/release-data.js": "80f2d2e05b811704cd406f486b01888b317dfa0f0956237170afb835c79d7df5",
-  "/releases.json": "c7b7e3376b38867fd4e9a1e6f7ff90b3b932165fc25efa45513f725e021fade4",
+  "/releases.json": "1a84e036c0d6bfa3fb048ddc9a2ba29329560d464ea5c68a2e94556dcb65b609",
   "/manifest.webmanifest": "2c24e164485defdeffc616b72cf22af315ccc8f9d45dac1c98b7b180b5ff0300",
   "/icons/apple-touch-icon.png": "8caab6667480f3093a1546e8817450165d966a4c5d76906b61baaa7f5efc44a9",
   "/faden.svg": "efef3352bb7c626af29690cbe1aeff60957209daf564a13705ac905241f1e25e",
-  "/style.css": "f4d3201061eb3ad6d5f0143c09fafbcbb9bcb4fe16704fa484b898062c407766",
+  "/style.css": "73247d78a9788694a668c25db976d3cbbaac8b4457cca1bd60d3b8536d026723",
   "/theme.js": "06343d95ab1a558725aa24a0590bcafd9b95622fb09e158e39f7c7c94651e6c0",
   "/pwa.js": "fef4a8b19be92aa68a9b9a80105710572c8901ef4eb76b164ba99706929bfcba",
   "/directory.js": "0c99e1c074693f1c4bb2b61a1282b9ab67b0b39d3f91607e5e358d2ced41e6b9",
@@ -24,6 +24,7 @@ const checksums = {
   "/fitnesstests.svg": "ff54c2bae4925242ff2866ad4e1c1b8cc171be73b2b9b676839c2b0e8499349f",
   "/designsammlung.svg": "ce37cbca978da6a2d63cb9753ae100bb185deeb6c5bb34ab14e9d681df12373e",
   "/wuerfelrennen.svg": "97d08c4327ea3d37d714c088c99fcc6378801c6d3cc296c28f7442be04266eb2",
+  "/minispielmix.svg": "abc70b38f5190d1b577e8cc31739ac5db8a29c400d753707eaff7e02ed06a7cf",
   "/silvesterspiel.svg": "12f5075af01388678fc29a4cd2ed6923c600bdb2490288075c77aaa9babc75cd",
   "/gewichtsreise.svg": "e738b3c35745e62a38ff37cbbc83d8184fe38fcc1ef68cbba0b6b80de6cf70d3",
   "/releases/haushalt.json": "55048c962fbae165bb860a6d202b2e9ba44c08a867dccb828b67fb3ce8dc1fa1",
@@ -36,9 +37,10 @@ const checksums = {
   "/releases/tastenraum.json": "77f01e99aac82c5c2a7eacbcdfe4826429b9fd68c4691cbffa498bad2fdbd878",
   "/releases/fitnesstests.json": "064faf211bfc9d0a77f7d0333a6d5664d4204645de07b2b32cfc15f32fae62bf",
   "/releases/designsammlung.json": "ad4c79709f6c30ce8220f167db2769109a5b26c848f5a8ac19fb26579b036016",
-  "/releases/wuerfelrennen.json": "6f3f44c46630f0aec612159a0d8606d22f803d105498be6d3665b124bd660b28",
+  "/releases/wuerfelrennen.json": "e97c6a922f581aee4fa730e648ac3e51391e9676da5192d8a09a304418061d3b",
+  "/releases/minispielmix.json": "d21be573f88cab253bf8c95aaf2c763cae82f20ecb58bfd7dc063ea6541d24ce",
   "/releases/silvesterspiel.json": "5a9f01be9c17385c64ca69d1648ef8e42539012cbaf0d5a66d69a41d7dced489",
-  "/releases/gewichtsreise.json": "7f0e70f6446ec3ed86187d72d9c14b9b37b019d14b7d0e9e84542724998a54c7",
+  "/releases/gewichtsreise.json": "63c62e50330a33910382cc35f1c6c2fcfd2a8c9b07796a6dcfb95ef07ac808c9",
   "/icons/app-192.png": "6bcc1ab5b84c8e6d3f292e0bc1ab5a441d17216caf6ec0450d69c1a6c1cf6870",
   "/icons/app-512.png": "4fe2e892efd215d32e1cf8b8fc84570b52ec50401426fe6992ef5f584b9e00de",
   "/icons/maskable.png": "5c85ae2e4972a40a41d75725beab4e8f3d104d31fc73ee248eb517b3265bbfcb"
@@ -65,6 +67,7 @@ const files = [
   "/fitnesstests.svg",
   "/designsammlung.svg",
   "/wuerfelrennen.svg",
+  "/minispielmix.svg",
   "/silvesterspiel.svg",
   "/gewichtsreise.svg",
   "/releases/haushalt.json",
@@ -78,6 +81,7 @@ const files = [
   "/releases/fitnesstests.json",
   "/releases/designsammlung.json",
   "/releases/wuerfelrennen.json",
+  "/releases/minispielmix.json",
   "/releases/silvesterspiel.json",
   "/releases/gewichtsreise.json",
   "/icons/app-192.png",

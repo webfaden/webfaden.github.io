@@ -3,6 +3,13 @@
   "id": "webfaden",
   "releases": [
     {
+      "version": "1.6.0",
+      "date": "2027-01",
+      "changes": [
+        "Der Minispiel-Mix ist dabei: sieben kurze Spiele für zwei bis vier Personen."
+      ]
+    },
+    {
       "version": "1.5.0",
       "date": "2026-12",
       "changes": [
